@@ -31,9 +31,9 @@
     .masthead-rule em{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--rule);opacity:0.6;letter-spacing:0.2em;}
 
     /* NAV */
-    nav{background:var(--paper-dark);display:flex;justify-content:center;gap:0;padding:0 24px;position:sticky;top:0;z-index:100;overflow-x:auto;border-bottom:none;}
-    nav a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:12px 14px;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color 0.2s,border-color 0.2s;white-space:nowrap;cursor:pointer;display:inline-block;}
-    nav a:hover{color:#c0392b;} nav a.active{color:#c0392b;border-bottom-color:#c0392b;}
+    nav{background:var(--paper-dark);display:flex;justify-content:flex-start;gap:0;padding:0 6px;position:sticky;top:0;z-index:100;overflow-x:auto;border-bottom:none;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+    nav a{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:12px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color 0.2s,border-color 0.2s;white-space:nowrap;cursor:pointer;display:inline-block;}
+    nav a:hover{color:#c0392b;} nav a.active{color:#c0392b;border-bottom-color:#c0392b;} nav::-webkit-scrollbar{display:none;}
 
     /* HERO */
     .hero{max-width:780px;margin:0 auto;padding:56px 24px 0;}
@@ -176,6 +176,41 @@
     .coming-soon h2{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:16px;}
     .coming-soon p{color:var(--muted);}
 
+
+    /* CATEGORY BADGES */
+    .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;}
+    .badge{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid;}
+    .badge-science{color:#2980b9;border-color:#2980b9;background:#2980b910;}
+    .badge-history{color:#b8860b;border-color:#b8860b;background:#b8860b10;}
+    .badge-theology{color:#8e44ad;border-color:#8e44ad;background:#8e44ad10;}
+    .badge-psychology{color:#27ae60;border-color:#27ae60;background:#27ae6010;}
+    .badge-mystery{color:#c0392b;border-color:#c0392b;background:#c0392b10;}
+    .badge-biology{color:#16a085;border-color:#16a085;background:#16a08510;}
+    .badge-philosophy{color:#6b6458;border-color:#6b6458;background:#6b645810;}
+
+    /* CREDIBILITY STRUCTURE */
+    .credibility-block{margin:28px 0;}
+    .cred-step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--paper-dark);}
+    .cred-step:last-child{border-bottom:none;}
+    .cred-icon{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.1em;color:white;background:#c0392b;padding:4px 8px;border-radius:2px;flex-shrink:0;height:fit-content;margin-top:2px;text-transform:uppercase;}
+    .cred-icon.evidence{background:#27ae60;}
+    .cred-icon.counter{background:#b8860b;}
+    .cred-icon.conclusion{background:#0f0e0d;}
+    .cred-content{flex:1;font-size:0.92rem;line-height:1.75;}
+    .cred-content strong{display:block;margin-bottom:4px;font-family:'Playfair Display',serif;font-size:1rem;}
+
+    /* SOURCES SECTION */
+    .sources-section{background:var(--card-bg);border:1px solid var(--rule);border-radius:3px;padding:28px 32px;margin-top:48px;}
+    .sources-section h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:6px;}
+    .sources-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;color:#c0392b;text-transform:uppercase;margin-bottom:20px;}
+    .source-category{margin-bottom:20px;}
+    .source-category-title{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--rule);}
+    .source-item{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--paper-dark);align-items:flex-start;}
+    .source-item:last-child{border-bottom:none;}
+    .source-num{font-family:'JetBrains Mono',monospace;font-size:9px;color:#c0392b;flex-shrink:0;margin-top:2px;}
+    .source-item a{font-size:0.85rem;color:var(--ink);text-decoration:none;line-height:1.5;}
+    .source-item a:hover{color:#c0392b;}
+    .source-type{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);display:block;margin-top:2px;letter-spacing:0.1em;text-transform:uppercase;}
     @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
   </style>
 </head>
@@ -282,7 +317,7 @@
       </div>
     </div>
 
-    <div class="post-card" onclick="showPage('comm')">
+    <div class="post-card" onclick="showPage('psychology', 'comm-article')">
       <img class="post-card-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgODAwIDM2MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNvbW1iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmNWYwZTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZWRlMGNjIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjM2MCIgZmlsbD0idXJsKCNjb21tYmcpIi8+CiAgPCEtLSBEaXZpZGVyIC0tPgogIDxsaW5lIHgxPSI0MDAiIHkxPSIwIiB4Mj0iNDAwIiB5Mj0iMzYwIiBzdHJva2U9IiNjOWJmYWYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iOCw0Ii8+CiAgPHRleHQgeD0iMjAwIiB5PSIzMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iI2MwMzkyYiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjIiPkZBQ0UtVE8tRkFDRTwvdGV4dD4KICA8dGV4dCB4PSI2MDAiIHk9IjMwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjExIiBmaWxsPSIjNmI2NDU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMiI+VEVYVCBNRVNTQUdFPC90ZXh0PgogIDwhLS0gRmFjZSAxIGhhcHB5IC0tPgogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjEyMCIgcj0iNTAiIGZpbGw9IiNmMGQwYTAiIHN0cm9rZT0iI2M4YTg4MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iMTM1IiBjeT0iMTA4IiByPSI1IiBmaWxsPSIjMzMzIi8+CiAgPGNpcmNsZSBjeD0iMTY1IiBjeT0iMTA4IiByPSI1IiBmaWxsPSIjMzMzIi8+CiAgPHBhdGggZD0iTSAxMzMgMTM1IFEgMTUwIDE1MCAxNjcgMTM1IiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNIDExOCA5NSBRIDEzMiA4OCAxMzggOTUiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNIDE2MiA5NSBRIDE2OCA4OCAxODIgOTUiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiLz4KICA8IS0tIENvbW11bmljYXRpb24gc2lnbmFscyAtLT4KICA8cGF0aCBkPSJNIDIxMCAxMTAgUSAyNjAgOTAgMjkwIDExMCIgc3Ryb2tlPSIjMjdhZTYwIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNIDIxMCAxMjAgUSAyNjAgMTAwIDI5MCAxMjAiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNiIvPgogIDxwYXRoIGQ9Ik0gMjEwIDEzMCBRIDI2MCAxMTAgMjkwIDEzMCIgc3Ryb2tlPSIjMjdhZTYwIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNCIvPgogIDwhLS0gTGFiZWxzIGZvciBzaWduYWxzIC0tPgogIDx0ZXh0IHg9IjI1MCIgeT0iODAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzI3YWU2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Vk9JQ0UgVE9ORTwvdGV4dD4KICA8dGV4dCB4PSIyNTAiIHk9IjE1NSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5IiBmaWxsPSIjMjdhZTYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5FWFBSRVNTSU9OPC90ZXh0PgogIDx0ZXh0IHg9IjI1MCIgeT0iMTcwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjkiIGZpbGw9IiMyN2FlNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJPRFkgTEFOR1VBR0U8L3RleHQ+CiAgPCEtLSBGYWNlIDIgcmVjZWl2aW5nIC0tPgogIDxjaXJjbGUgY3g9IjM1MCIgY3k9IjEyMCIgcj0iNTAiIGZpbGw9IiNmMGQwYTAiIHN0cm9rZT0iI2M4YTg4MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iMzM1IiBjeT0iMTA4IiByPSI1IiBmaWxsPSIjMzMzIi8+CiAgPGNpcmNsZSBjeD0iMzY1IiBjeT0iMTA4IiByPSI1IiBmaWxsPSIjMzMzIi8+CiAgPHBhdGggZD0iTSAzMzMgMTM1IFEgMzUwIDE1MCAzNjcgMTM1IiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIENoZWNrIG1hcmsgLS0+CiAgPHRleHQgeD0iMjAwIiB5PSIyMzAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMjdhZTYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7inJMgRnVsbCBjb250ZXh0IHRyYW5zZmVycmVkPC90ZXh0PgogIDx0ZXh0IHg9IjIwMCIgeT0iMjUwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzI3YWU2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgb3BhY2l0eT0iMC43Ij5Ub25lIMK3IEV4cHJlc3Npb24gwrcgR2VzdHVyZTwvdGV4dD4KICA8IS0tIFJJR0hUIFNJREU6IFBob25lIC0tPgogIDwhLS0gUGhvbmUgZGV2aWNlIC0tPgogIDxyZWN0IHg9IjQ3MCIgeT0iNjAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxNDAiIHJ4PSIxMCIgZmlsbD0iIzMzMyIgc3Ryb2tlPSIjMjIyIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSI0NzYiIHk9IjcyIiB3aWR0aD0iNjgiIGhlaWdodD0iMTEwIiByeD0iNCIgZmlsbD0iI2M4ZGZmMCIvPgogIDwhLS0gTWVzc2FnZSBidWJibGVzIG9uIHNjcmVlbiAtLT4KICA8cmVjdCB4PSI0ODIiIHk9IjgwIiB3aWR0aD0iNDgiIGhlaWdodD0iMjAiIHJ4PSI0IiBmaWxsPSIjMjdhZTYwIi8+CiAgPHRleHQgeD0iNTA2IiB5PSI5NCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI4IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+T2theS48L3RleHQ+CiAgPHJlY3QgeD0iNDk4IiB5PSIxMDgiIHdpZHRoPSI0MCIgaGVpZ2h0PSIyMCIgcng9IjQiIGZpbGw9IiNkZGQiLz4KICA8dGV4dCB4PSI1MTgiIHk9IjEyMiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI4IiBmaWxsPSIjMzMzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5GaW5lLjwvdGV4dD4KICA8IS0tIFF1ZXN0aW9uIG1hcmtzIGFyb3VuZCBwaG9uZSAtLT4KICA8dGV4dCB4PSI0MzAiIHk9IjEwMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNjMDM5MmIiIG9wYWNpdHk9IjAuNCI+PzwvdGV4dD4KICA8dGV4dCB4PSI1NjUiIHk9IjkwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iI2MwMzkyYiIgb3BhY2l0eT0iMC4zIj4/PC90ZXh0PgogIDx0ZXh0IHg9IjQ1MCIgeT0iMTYwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxOCIgZmlsbD0iI2MwMzkyYiIgb3BhY2l0eT0iMC4zIj4/PC90ZXh0PgogIDwhLS0gSW50ZXJwcmV0YXRpb24gbGFiZWxzIC0tPgogIDx0ZXh0IHg9IjYwMCIgeT0iODAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2MwMzkyYiI+QW5ncnk/PC90ZXh0PgogIDx0ZXh0IHg9IjYwMCIgeT0iMTAwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjkiIGZpbGw9IiNjMDM5MmIiPlNhZD88L3RleHQ+CiAgPHRleHQgeD0iNjAwIiB5PSIxMjAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2MwMzkyYiI+QnVzeT88L3RleHQ+CiAgPHRleHQgeD0iNjAwIiB5PSIxNDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2MwMzkyYiI+UGFzc2l2ZT88L3RleHQ+CiAgPHRleHQgeD0iNjAwIiB5PSIxNjAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzZiNjQ1OCI+TmV1dHJhbD88L3RleHQ+CiAgPCEtLSBYIG1hcmsgLS0+CiAgPHRleHQgeD0iNjAwIiB5PSIyMzAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSIjYzAzOTJiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7inJcgQ29udGV4dCBtaXNzaW5nPC90ZXh0PgogIDx0ZXh0IHg9IjYwMCIgeT0iMjUwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iI2MwMzkyYiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgb3BhY2l0eT0iMC43Ij5ObyB0b25lIMK3IE5vIGV4cHJlc3Npb248L3RleHQ+CiAgPCEtLSBCb3R0b20gYmFyIC0tPgogIDxyZWN0IHg9IjAiIHk9IjI4NSIgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxIiBmaWxsPSIjYzliZmFmIi8+CiAgPCEtLSBTdGF0cyAtLT4KICA8dGV4dCB4PSIyMDAiIHk9IjMxNSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzI3YWU2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+OTMlIGNvbW11bmljYXRpb24gPSBub252ZXJiYWw8L3RleHQ+CiAgPHRleHQgeD0iNjAwIiB5PSIzMTUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiNjMDM5MmIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlRleHQgPSB3b3JkcyBvbmx5IOKGkiBtaXNyZWFkIGVhc2lseTwvdGV4dD4KICA8IS0tIENhcHRpb24gLS0+CiAgPHJlY3QgeD0iMCIgeT0iMzMyIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjI4IiBmaWxsPSIjMGYwZTBkIiBvcGFjaXR5PSIwLjA4Ii8+CiAgPHRleHQgeD0iNDAwIiB5PSIzNTEiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNmI2NDU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPkZhY2UtdG8tRmFjZSB2cyBUZXh0IENvbW11bmljYXRpb24g4oCUIFBzeWNob2xvZ3kgwrcgRmFjdFZhdWx0IFJlc2VhcmNoPC90ZXh0Pgo8L3N2Zz4=" alt="Communication"/>
       <div class="post-card-body">
         <div class="post-card-cat">🧠 Psychology · Communication</div>
@@ -318,12 +353,38 @@
     </div>
   </div>
   <article class="article-body">
+
+    <div class="badge-row">
+      <span class="badge badge-science">Science</span>
+      <span class="badge badge-biology">Biology</span>
+      <span class="badge badge-mystery">Vision</span>
+    </div>
     <img class="article-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgODAwIDM2MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwYTAwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojOEIxQTFBIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I0Q0QTA1NyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2xvdyIgeDE9IjUwJSIgeTE9IjAlIiB4Mj0iNTAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNGRkQ3MDA7c3RvcC1vcGFjaXR5OjAuMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNGRkQ3MDA7c3RvcC1vcGFjaXR5OjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iMzYwIiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8IS0tIEdsb3cgYmVoaW5kIGNyb3NzIC0tPgogIDxlbGxpcHNlIGN4PSI0MDAiIGN5PSIxNjAiIHJ4PSIxMjAiIHJ5PSIxODAiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8IS0tIEhpbGxzIHNpbGhvdWV0dGUgLS0+CiAgPGVsbGlwc2UgY3g9IjE1MCIgY3k9IjM4MCIgcng9IjIyMCIgcnk9IjEwMCIgZmlsbD0iIzBmMDgwMCIvPgogIDxlbGxpcHNlIGN4PSI2NTAiIGN5PSIzODAiIHJ4PSIyMjAiIHJ5PSIxMDAiIGZpbGw9IiMwZjA4MDAiLz4KICA8ZWxsaXBzZSBjeD0iNDAwIiBjeT0iNDAwIiByeD0iMzAwIiByeT0iMTIwIiBmaWxsPSIjMGYwODAwIi8+CiAgPCEtLSBNYWluIGNyb3NzIC0tPgogIDxyZWN0IHg9IjM4OCIgeT0iNjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyMjAiIGZpbGw9IiMxYTBhMDAiLz4KICA8cmVjdCB4PSIzMjAiIHk9IjExNSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzFhMGEwMCIvPgogIDwhLS0gVHdvIHNtYWxsZXIgY3Jvc3NlcyAtLT4KICA8cmVjdCB4PSIyMTgiIHk9IjExMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0MCIgZmlsbD0iIzFhMGEwMCIgb3BhY2l0eT0iMC43Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMzgiIHdpZHRoPSI4NiIgaGVpZ2h0PSIxMyIgZmlsbD0iIzFhMGEwMCIgb3BhY2l0eT0iMC43Ii8+CiAgPHJlY3QgeD0iNTY4IiB5PSIxMTAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNDAiIGZpbGw9IiMxYTBhMDAiIG9wYWNpdHk9IjAuNyIvPgogIDxyZWN0IHg9IjUzMiIgeT0iMTM4IiB3aWR0aD0iODYiIGhlaWdodD0iMTMiIGZpbGw9IiMxYTBhMDAiIG9wYWNpdHk9IjAuNyIvPgogIDwhLS0gU3RhcnMgLS0+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iNDAiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjI1IiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iNjAwIiBjeT0iMzAiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjcwMCIgY3k9IjUwIiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI3MCIgcj0iMSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9Ijc1MCIgY3k9IjIwIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjciLz4KICA8IS0tIENhcHRpb24gYXJlYSAtLT4KICA8cmVjdCB4PSIwIiB5PSIzMjAiIHdpZHRoPSI4MDAiIGhlaWdodD0iNDAiIGZpbGw9IiMwZjA4MDAiIG9wYWNpdHk9IjAuNSIvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMzQ2IiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iI0Q0QTA1NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5UaGUgQ3J1Y2lmaXhpb24g4oCUIEhpc3RvcmljYWwgQXJ0d29yayBSZWZlcmVuY2UgwrcgRmFjdFZhdWx0IFJlc2VhcmNoPC90ZXh0Pgo8L3N2Zz4=" alt="The Crucifixion"/>
     <p class="img-caption">The Crucifixion — Historical Artwork Reference · FactVault Research</p>
     <div class="abstract">
       <div class="abstract-label">Abstract</div>
       <p>This paper examines the claim that the crucifixion of Jesus may have only <em>appeared</em> to happen, evaluating whether such a scenario could be explained through mass hallucination or misperception. The analysis draws on psychological research, historical methodology, and ancient textual evidence. The study concludes that shared hallucinations among unrelated individuals are scientifically extremely unlikely, and that multiple early sources strongly support the historical reality of the crucifixion of Jesus.</p>
     </div>
+
+    <div class="credibility-block">
+      <div class="cred-step">
+        <span class="cred-icon">Claim</span>
+        <div class="cred-content"><strong>The Crucifixion "Only Appeared" to Happen</strong>Some theological traditions assert the crucifixion did not physically occur and was a divine illusion or substitution.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon evidence">Evidence</span>
+        <div class="cred-content"><strong>Multiple Independent Historical Sources Confirm It</strong>Roman historian Tacitus (AD 116), Jewish historian Josephus (AD 93), and New Testament writings (AD 50–100) independently record the execution — across hostile, neutral, and supportive perspectives.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon counter">Counterpoint</span>
+        <div class="cred-content"><strong>The Qur'anic Account Presents a Different View</strong>The Qur'an (AD 632) states it only appeared so. This is a significant theological position held by over 1.8 billion Muslims worldwide and represents a sincere religious tradition.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon conclusion">Conclusion</span>
+        <div class="cred-content"><strong>Historical vs Theological Framework</strong>Within historical methodology, earlier independent sources carry more evidential weight. The appearance claim is a theological interpretation rather than a historical account — both frameworks deserve to be understood on their own terms.</div>
+      </div>
+    </div>
+    <hr class="section-rule"/>
     <div class="section">
       <div class="section-number">Section 01</div>
       <h2>Introduction</h2>
@@ -440,6 +501,27 @@
       <p><strong style="color:#f5f0e8">3. The denial of the crucifixion is a later theological development.</strong> It originates in a religious text written centuries after the fact and has no support in earlier historical documentation.</p>
       <p>Within modern historical scholarship, the most widely accepted conclusion is that Jesus of Nazareth was executed by crucifixion under Roman authority. Alternative explanations belong to later theological traditions — important within their own religious frameworks, but not carrying the weight of historical evidence.</p>
     </div>
+
+    <div class="sources-section">
+      <div class="sources-label">Sources & References</div>
+      <div class="source-category">
+        <div class="source-category-title">📜 Historical Records</div>
+        <div class="source-item"><span class="source-num">01</span><a href="https://en.wikipedia.org/wiki/Tacitus_on_Christ" target="_blank">Tacitus, Annals XV.44 (c. AD 116) — Roman Historical Record<span class="source-type">Ancient Primary Source · Hostile Witness</span></a></div>
+        <div class="source-item"><span class="source-num">02</span><a href="https://en.wikipedia.org/wiki/Josephus_on_Jesus" target="_blank">Josephus, Jewish Antiquities 18.3.3 (c. AD 93) — Jewish Historical Reference<span class="source-type">Ancient Primary Source · Jewish Historian</span></a></div>
+        <div class="source-item"><span class="source-num">03</span><a href="https://en.wikipedia.org/wiki/Historicity_of_Jesus" target="_blank">Scholarly Consensus on Historicity of Jesus — Wikipedia Overview<span class="source-type">Academic Research Summary</span></a></div>
+      </div>
+      <div class="source-category">
+        <div class="source-category-title">🧠 Psychology Research</div>
+        <div class="source-item"><span class="source-num">04</span><a href="https://en.wikipedia.org/wiki/Hallucination" target="_blank">Hallucination — Neurological and Psychological Basis<span class="source-type">Medical Reference · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">05</span><a href="https://en.wikipedia.org/wiki/Mass_psychogenic_illness" target="_blank">Mass Psychogenic Illness — Group Perception Phenomena<span class="source-type">Psychological Research · Wikipedia</span></a></div>
+      </div>
+      <div class="source-category">
+        <div class="source-category-title">✝️ Theological Sources</div>
+        <div class="source-item"><span class="source-num">06</span><a href="https://en.wikipedia.org/wiki/Islamic_views_on_Jesus%27_death" target="_blank">Islamic Views on Jesus's Death — Theological Perspectives<span class="source-type">Religious Studies · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">07</span><a href="https://en.wikipedia.org/wiki/Crucifixion_of_Jesus" target="_blank">Crucifixion of Jesus — Comprehensive Academic Article<span class="source-type">Academic Reference · Wikipedia</span></a></div>
+      </div>
+    </div>
+
   </article>
 </div>
 
@@ -456,6 +538,12 @@
     </div>
   </div>
   <article class="article-body">
+
+    <div class="badge-row">
+      <span class="badge badge-psychology">Psychology</span>
+      <span class="badge badge-science">Neuroscience</span>
+      <span class="badge badge-mystery">Perception</span>
+    </div>
     <img class="article-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgODAwIDM2MCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJnIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEyYTRhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBhMGYxYSIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaXJpcyIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhM2E2YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjQwJSIgc3R5bGU9InN0b3AtY29sb3I6IzIyNTVhYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjcwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhNDQ4OCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTIyNDQiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InB1cGlsIiBjeD0iNDAlIiBjeT0iMzUlIiByPSI2MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMjIyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzAwMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaGlnaGxpZ2h0IiBjeD0iMzAlIiBjeT0iMzAlIiByPSI3MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjp3aGl0ZTtzdG9wLW9wYWNpdHk6MC45Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6d2hpdGU7c3RvcC1vcGFjaXR5OjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iMzYwIiBmaWxsPSJ1cmwoI2JnKSIvPgogIDwhLS0gRXllIHdoaXRlIC0tPgogIDxlbGxpcHNlIGN4PSI0MDAiIGN5PSIxNzUiIHJ4PSIyNDAiIHJ5PSIxMzAiIGZpbGw9IiNmMGVjZTQiLz4KICA8IS0tIElyaXMgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTc1IiByPSI5NSIgZmlsbD0idXJsKCNpcmlzKSIvPgogIDwhLS0gSXJpcyB0ZXh0dXJlIGxpbmVzIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjE3NSIgcj0iOTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNjZiYiIgc3Ryb2tlLXdpZHRoPSIwLjUiIG9wYWNpdHk9IjAuNCIvPgogIDxsaW5lIHgxPSI0MDAiIHkxPSI4MCIgeDI9IjQwMCIgeTI9IjI3MCIgc3Ryb2tlPSIjMWEzYTZhIiBzdHJva2Utd2lkdGg9IjAuNSIgb3BhY2l0eT0iMC4zIi8+CiAgPGxpbmUgeDE9IjMwNSIgeTE9IjE3NSIgeDI9IjQ5NSIgeTI9IjE3NSIgc3Ryb2tlPSIjMWEzYTZhIiBzdHJva2Utd2lkdGg9IjAuNSIgb3BhY2l0eT0iMC4zIi8+CiAgPGxpbmUgeDE9IjMzMiIgeTE9IjEwNyIgeDI9IjQ2OCIgeTI9IjI0MyIgc3Ryb2tlPSIjMWEzYTZhIiBzdHJva2Utd2lkdGg9IjAuNSIgb3BhY2l0eT0iMC4zIi8+CiAgPGxpbmUgeDE9IjMzMiIgeTE9IjI0MyIgeDI9IjQ2OCIgeTI9IjEwNyIgc3Ryb2tlPSIjMWEzYTZhIiBzdHJva2Utd2lkdGg9IjAuNSIgb3BhY2l0eT0iMC4zIi8+CiAgPCEtLSBQdXBpbCAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIxNzUiIHI9IjQ4IiBmaWxsPSJ1cmwoI3B1cGlsKSIvPgogIDwhLS0gSGlnaGxpZ2h0IHJlZmxlY3Rpb24gLS0+CiAgPGVsbGlwc2UgY3g9IjM3OCIgY3k9IjE1NSIgcng9IjE0IiByeT0iMTAiIGZpbGw9InVybCgjaGlnaGxpZ2h0KSIvPgogIDxlbGxpcHNlIGN4PSI0MjIiIGN5PSIxOTAiIHJ4PSI2IiByeT0iNCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMyIvPgogIDwhLS0gVmVpbnMgLS0+CiAgPHBhdGggZD0iTSAxNzUgMTU1IFEgMjgwIDE2NSAzMTAgMTc1IiBzdHJva2U9IiNjYzQ0NDQiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC41Ii8+CiAgPHBhdGggZD0iTSAxODAgMjAwIFEgMjcwIDE4NSAzMDggMTc4IiBzdHJva2U9IiNjYzQ0NDQiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC40Ii8+CiAgPHBhdGggZD0iTSA2MTAgMTYwIFEgNTEwIDE2OCA0OTIgMTc1IiBzdHJva2U9IiNjYzQ0NDQiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC41Ii8+CiAgPCEtLSBFeWVsaWQgdG9wIC0tPgogIDxwYXRoIGQ9Ik0gMTYwIDE3NSBRIDI4MCA2MCA0MDAgNjAgUSA1MjAgNjAgNjQwIDE3NSIgc3Ryb2tlPSIjYzhhODgyIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9IiNjOGE4ODIiLz4KICA8IS0tIEV5ZWxpZCBib3R0b20gLS0+CiAgPHBhdGggZD0iTSAxNjAgMTc1IFEgMjgwIDI3MCA0MDAgMjcwIFEgNTIwIDI3MCA2NDAgMTc1IiBzdHJva2U9IiNjOGE4ODIiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0iI2M4YTg4MiIvPgogIDwhLS0gTGFzaGVzIHRvcCAtLT4KICA8cGF0aCBkPSJNIDE2NSAxNzIgUSAxNjAgMTU1IDE1OCAxNDAiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTSAyMTAgMTMwIFEgMjA4IDExMiAyMTAgOTgiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTSAyNzAgOTUgUSAyNzIgNzggMjc4IDY1IiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik0gMzQwIDcyIFEgMzQ1IDU1IDM1NSA0NCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNIDQwMCA2OCBRIDQwMCA1MCA0MDIgMzgiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTSA0NjAgNzIgUSA0NTggNTQgNDUyIDQyIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik0gNTMwIDk1IFEgNTMwIDc3IDUyNSA2NSIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNIDU5MCAxMzAgUSA1OTUgMTEzIDU5OCAxMDAiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTSA2MzUgMTcyIFEgNjQyIDE1NSA2NDUgMTQwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgogIDwhLS0gTGFiZWxzIC0tPgogIDxsaW5lIHgxPSI0OTUiIHkxPSIxMjUiIHgyPSI1ODAiIHkyPSI5MCIgc3Ryb2tlPSIjRDRBMDU3IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjQsMyIvPgogIDx0ZXh0IHg9IjU4NSIgeT0iODciIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiNENEEwNTciPklSSVM8L3RleHQ+CiAgPGxpbmUgeDE9IjQ0OCIgeTE9IjE1NSIgeDI9IjU2MCIgeTI9IjEzMCIgc3Ryb2tlPSIjRDRBMDU3IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjQsMyIvPgogIDx0ZXh0IHg9IjU2NSIgeT0iMTI3IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjExIiBmaWxsPSIjRDRBMDU3Ij5QVVBJTDwvdGV4dD4KICA8bGluZSB4MT0iMzEwIiB5MT0iMTY1IiB4Mj0iMjAwIiB5Mj0iMTMwIiBzdHJva2U9IiNENEEwNTciIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCwzIi8+CiAgPHRleHQgeD0iMTAwIiB5PSIxMjciIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiNENEEwNTciPlZJVFJFT1VTPC90ZXh0PgogIDx0ZXh0IHg9IjEwOCIgeT0iMTQxIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjExIiBmaWxsPSIjRDRBMDU3Ij5IVU1PUjwvdGV4dD4KICA8bGluZSB4MT0iNDAwIiB5MT0iMjcwIiB4Mj0iNDAwIiB5Mj0iMzEwIiBzdHJva2U9IiNENEEwNTciIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCwzIi8+CiAgPHRleHQgeD0iMzMwIiB5PSIzMjUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiNENEEwNTciPlJFVElOQSAod2hlcmUgZmxvYXRlcnMgY2FzdCBzaGFkb3dzKTwvdGV4dD4KICA8IS0tIENhcHRpb24gLS0+CiAgPHJlY3QgeD0iMCIgeT0iMzM1IiB3aWR0aD0iODAwIiBoZWlnaHQ9IjI1IiBmaWxsPSIjMGEwZjFhIiBvcGFjaXR5PSIwLjciLz4KICA8dGV4dCB4PSI0MDAiIHk9IjM1MiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNENEEwNTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+QW5hdG9teSBvZiB0aGUgSHVtYW4gRXllIMK3IEZsb2F0ZXJzIGNhc3Qgc2hhZG93cyBvbiB0aGUgUmV0aW5hIMK3IEZhY3RWYXVsdCBTY2llbmNlPC90ZXh0Pgo8L3N2Zz4=" alt="Anatomy of the human eye"/>
     <p class="img-caption">Anatomy of the Human Eye — Floaters cast shadows on the Retina · FactVault Science</p>
     <div class="abstract">
@@ -520,6 +608,22 @@
       <p>Next time you see them drifting across a clear blue sky, remember: your eyes are showing you something that is normally invisible — a live view of the gel inside your own eyeball.</p>
       <p><strong style="color:#f5f0e8">You are not seeing things. You are seeing more than most people realize.</strong></p>
     </div>
+
+    <div class="sources-section">
+      <div class="sources-label">Sources & References</div>
+      <div class="source-category">
+        <div class="source-category-title">🔬 Medical Studies</div>
+        <div class="source-item"><span class="source-num">01</span><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/floaters" target="_blank">National Eye Institute (NIH) — Eye Floaters<span class="source-type">Medical Reference · US National Institutes of Health</span></a></div>
+        <div class="source-item"><span class="source-num">02</span><a href="https://en.wikipedia.org/wiki/Floater" target="_blank">Eye Floaters — Ophthalmological Overview<span class="source-type">Medical Reference · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">03</span><a href="https://en.wikipedia.org/wiki/Vitreous_humour" target="_blank">Vitreous Humour — Anatomy and Properties<span class="source-type">Biological Reference · Wikipedia</span></a></div>
+      </div>
+      <div class="source-category">
+        <div class="source-category-title">⚠️ Clinical Warning Signs</div>
+        <div class="source-item"><span class="source-num">04</span><a href="https://en.wikipedia.org/wiki/Retinal_detachment" target="_blank">Retinal Detachment — Symptoms and Emergency Signs<span class="source-type">Medical Reference · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">05</span><a href="https://www.aao.org/eye-health/diseases/what-are-floaters-flashes" target="_blank">American Academy of Ophthalmology — Floaters and Flashes<span class="source-type">Medical Authority · AAO</span></a></div>
+      </div>
+    </div>
+
   </article>
 </div>
 
@@ -536,12 +640,38 @@
     </div>
   </div>
   <article class="article-body">
+
+    <div class="badge-row">
+      <span class="badge badge-psychology">Psychology</span>
+      <span class="badge badge-science">Communication</span>
+      <span class="badge badge-mystery">Digital Life</span>
+    </div>
     <img class="article-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgODAwIDM2MCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Im1hdGhiZyIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNzAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBhMGExYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwMDAwMDgiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iMzYwIiBmaWxsPSJ1cmwoI21hdGhiZykiLz4KICA8IS0tIEdyaWQgbGluZXMgLS0+CiAgPGxpbmUgeDE9IjAiIHkxPSIxODAiIHgyPSI4MDAiIHkyPSIxODAiIHN0cm9rZT0iIzFhMWEzYSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPGxpbmUgeDE9IjQwMCIgeTE9IjAiIHgyPSI0MDAiIHkyPSIzNjAiIHN0cm9rZT0iIzFhMWEzYSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSBHb2xkZW4gc3BpcmFsIGFwcHJveGltYXRpb24gLS0+CiAgPHBhdGggZD0iTSA0MDAgMTgwIFEgNDUwIDEzMCA1MDAgMTgwIFEgNTUwIDIzMCA1MDAgMjgwIFEgNDUwIDMzMCAzNTAgMjgwIFEgMjAwIDIzMCAyNTAgODAgUSAzMDAgMCA1NTAgNTAgUSA3NTAgMTAwIDcwMCAzMDAiIHN0cm9rZT0iI0Q0QTA1NyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIEZpYm9uYWNjaSBzcXVhcmVzIC0tPgogIDxyZWN0IHg9IjM3MCIgeT0iMTUwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2MwMzkyYiIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjYiLz4KICA8cmVjdCB4PSIzMTAiIHk9IjE1MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjMDM5MmIiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC41Ii8+CiAgPHJlY3QgeD0iMzEwIiB5PSI5MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzAzOTJiIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuNCIvPgogIDxyZWN0IHg9IjE5MCIgeT0iOTAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjMDM5MmIiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC4zIi8+CiAgPCEtLSBNYXRoIGVxdWF0aW9ucyBmbG9hdGluZyAtLT4KICA8dGV4dCB4PSI2MCIgeT0iNjAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjRDRBMDU3IiBvcGFjaXR5PSIwLjciIGZvbnQtc3R5bGU9Iml0YWxpYyI+z4YgPSAxLjYxOC4uLjwvdGV4dD4KICA8dGV4dCB4PSI1ODAiIHk9IjgwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzQ0ODhmZiIgb3BhY2l0eT0iMC42IiBmb250LXN0eWxlPSJpdGFsaWMiPmVeac+AICsgMSA9IDA8L3RleHQ+CiAgPHRleHQgeD0iODAiIHk9IjI4MCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM4OGFhZmYiIG9wYWNpdHk9IjAuNSIgZm9udC1zdHlsZT0iaXRhbGljIj7iiJ4gPSDiiJ4gKyAxPC90ZXh0PgogIDx0ZXh0IHg9IjU2MCIgeT0iMzAwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iI0Q0QTA1NyIgb3BhY2l0eT0iMC42IiBmb250LXN0eWxlPSJpdGFsaWMiPkYobikgPSBGKG4tMSkgKyBGKG4tMik8L3RleHQ+CiAgPHRleHQgeD0iMzAwIiB5PSIzNDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSIjYWFhIiBvcGFjaXR5PSIwLjUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+MSwgMSwgMiwgMywgNSwgOCwgMTMsIDIxLCAzNCwgNTUuLi48L3RleHQ+CiAgPCEtLSBTdGFycy9kb3RzIC0tPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iNzAwIiBjeT0iMTUwIiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41Ii8+CiAgPGNpcmNsZSBjeD0iMjAwIiBjeT0iMzIwIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSI2NTAiIGN5PSI1MCIgcj0iMSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iMjAwIiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41Ii8+CiAgPCEtLSBDYXB0aW9uIC0tPgogIDxyZWN0IHg9IjAiIHk9IjMzMiIgd2lkdGg9IjgwMCIgaGVpZ2h0PSIyOCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC42Ii8+CiAgPHRleHQgeD0iNDAwIiB5PSIzNTEiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjRDRBMDU3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPlRoZSBHb2xkZW4gUmF0aW8gz4YgYW5kIEZpYm9uYWNjaSBTcGlyYWwg4oCUIE1hdGhlbWF0aWNzIMK3IEZhY3RWYXVsdCBSZXNlYXJjaDwvdGV4dD4KPC9zdmc+" alt="Mathematics and God"/>
     <p class="img-caption">The Golden Ratio φ and Fibonacci Spiral — Mathematics · FactVault Research</p>
     <div class="abstract">
       <div class="abstract-label">Introduction</div>
       <p>Mathematics explains planets, predicts eclipses, powers computers, and even describes atoms. Yet many people ask a deeper question: <em>Why does mathematics work so perfectly in the first place?</em> Some believe mathematics reveals only natural laws. Others believe numbers, patterns, and infinite structures point toward something greater.</p>
     </div>
+
+    <div class="credibility-block">
+      <div class="cred-step">
+        <span class="cred-icon">Claim</span>
+        <div class="cred-content"><strong>Mathematics is Evidence of God's Design</strong>Some theologians and philosophers argue that the precise mathematical structure of the universe points to an intelligent creator.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon evidence">Evidence</span>
+        <div class="cred-content"><strong>The Unreasonable Effectiveness of Mathematics</strong>Physicist Eugene Wigner's famous 1960 paper noted that mathematics developed purely abstractly consistently describes physical reality — a mystery science has not fully explained.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon counter">Counterpoint</span>
+        <div class="cred-content"><strong>Mathematics May Simply Be a Human Tool</strong>Many scientists argue mathematics is a language humans invented to describe patterns — not evidence of divine design. Patterns appear because we evolved to recognize them.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon conclusion">Conclusion</span>
+        <div class="cred-content"><strong>An Open Question at the Boundary of Science and Philosophy</strong>Mathematics neither proves nor disproves God. It reveals deep order in reality and leaves the interpretation — natural or divine — to each person's framework.</div>
+      </div>
+    </div>
+    <hr class="section-rule"/>
 
     <div class="section">
       <div class="section-number">Topics Covered</div>
@@ -616,6 +746,22 @@
       <p>What mathematics has <strong style="color:#f5f0e8">not</strong> done is provide a direct proof for God — or a proof against God.</p>
       <p>What remains is a mystery: <em style="color:#ccc4b8">Why does the universe seem so deeply mathematical at all?</em></p>
     </div>
+
+    <div class="sources-section">
+      <div class="sources-label">Sources & References</div>
+      <div class="source-category">
+        <div class="source-category-title">📐 Mathematics & Philosophy</div>
+        <div class="source-item"><span class="source-num">01</span><a href="https://en.wikipedia.org/wiki/The_Unreasonable_Effectiveness_of_Mathematics_in_the_Natural_Sciences" target="_blank">Wigner, E. (1960) — The Unreasonable Effectiveness of Mathematics<span class="source-type">Research Paper · Communications in Pure and Applied Mathematics</span></a></div>
+        <div class="source-item"><span class="source-num">02</span><a href="https://en.wikipedia.org/wiki/Fibonacci_sequence" target="_blank">Fibonacci Sequence — Mathematical and Natural Occurrences<span class="source-type">Mathematical Reference · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">03</span><a href="https://en.wikipedia.org/wiki/Golden_ratio" target="_blank">Golden Ratio φ — History, Mathematics and Nature<span class="source-type">Mathematical Reference · Wikipedia</span></a></div>
+      </div>
+      <div class="source-category">
+        <div class="source-category-title">✝️ Theological Perspectives</div>
+        <div class="source-item"><span class="source-num">04</span><a href="https://en.wikipedia.org/wiki/Fine-tuned_universe" target="_blank">Fine-Tuned Universe — Scientific and Theological Arguments<span class="source-type">Philosophy of Science · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">05</span><a href="https://en.wikipedia.org/wiki/Philosophy_of_mathematics" target="_blank">Philosophy of Mathematics — Major Schools of Thought<span class="source-type">Academic Reference · Wikipedia</span></a></div>
+      </div>
+    </div>
+
   </article>
 </div>
 
@@ -639,6 +785,26 @@
       <div class="abstract-label">The Question</div>
       <p>You switch off the lights. Suddenly, your brain starts imagining something standing in the corner. A shadow. A figure. A presence. Can our minds create something so powerful that it feels real? Science gives an interesting answer.</p>
     </div>
+
+    <div class="credibility-block">
+      <div class="cred-step">
+        <span class="cred-icon">Claim</span>
+        <div class="cred-content"><strong>Negative Thoughts Can Manifest Physical Presences</strong>Popular culture and some spiritual traditions suggest that fear-based thinking can create or attract threatening entities.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon evidence">Evidence</span>
+        <div class="cred-content"><strong>The Brain Creates the Experience — Not the Entity</strong>Neuroscience shows the brain fills sensory gaps using expectation and memory. Studies on "sensed presence" confirm people genuinely feel presences that aren't there — especially in low-light, high-stress, or sleep-deprived states.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon counter">Counterpoint</span>
+        <div class="cred-content"><strong>The Experience Feels Completely Real</strong>The psychological reality of the experience is not in question. Whether the source is purely neurological or something more remains philosophically open — science addresses the mechanism, not necessarily the ultimate cause.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon conclusion">Conclusion</span>
+        <div class="cred-content"><strong>The Brain Is a Powerful Reality-Generator</strong>Thoughts cannot create physical beings. But thoughts can create experiences indistinguishable from physical reality. Understanding the mechanism doesn't make the experience less significant.</div>
+      </div>
+    </div>
+    <hr class="section-rule"/>
     <div class="section">
       <div class="section-number">Section 01</div>
       <h2>Why Does Darkness Change Our Thinking?</h2>
@@ -687,10 +853,22 @@
       <p>The brain evolved for survival — not accuracy. In darkness, it fills gaps with whatever seems most likely to keep you safe. Sometimes that means creating something that isn't there.</p>
       <p><strong style="color:#f5f0e8">The monster in the corner is real to your brain. That is what makes it so powerful.</strong></p>
     </div>
+
+    <div class="sources-section">
+      <div class="sources-label">Sources & References</div>
+      <div class="source-category">
+        <div class="source-category-title">🧠 Psychology & Neuroscience</div>
+        <div class="source-item"><span class="source-num">01</span><a href="https://en.wikipedia.org/wiki/Sensed_presence" target="_blank">Sensed Presence — Neurological and Psychological Studies<span class="source-type">Psychological Research · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">02</span><a href="https://en.wikipedia.org/wiki/Pareidolia" target="_blank">Pareidolia — Pattern Recognition in Random Stimuli<span class="source-type">Cognitive Psychology · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">03</span><a href="https://en.wikipedia.org/wiki/Fear_of_the_dark" target="_blank">Fear of the Dark — Evolutionary and Psychological Basis<span class="source-type">Psychology Reference · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">04</span><a href="https://en.wikipedia.org/wiki/Expectation_bias" target="_blank">Expectation Bias — How Anticipation Shapes Perception<span class="source-type">Cognitive Science · Wikipedia</span></a></div>
+      </div>
+    </div>
+
   </article>
 
   <!-- Article 2: Communication -->
-  <div style="background:var(--paper-dark);height:4px;margin:0;"></div>
+  <div id="comm-article" style="background:var(--paper-dark);height:4px;margin:0;"></div>
   <div class="hero" style="padding-top:64px;">
     <div class="hero-category">Psychology · Communication · Digital Life</div>
     <h1>Are We Worse at Communicating<br/><em>Through Mobile Chats?</em></h1>
@@ -708,6 +886,26 @@
       <div class="abstract-label">Introduction</div>
       <p>Have you ever sent a message that sounded normal in your head but somehow created confusion, arguments, or misunderstandings? Psychology researchers have repeatedly asked: <em>Does texting remove important parts of human communication?</em> Science suggests the answer is often yes.</p>
     </div>
+
+    <div class="credibility-block">
+      <div class="cred-step">
+        <span class="cred-icon">Claim</span>
+        <div class="cred-content"><strong>Text-Based Communication Causes More Misunderstandings</strong>Many people feel mobile chat leads to more arguments and misreading of emotions than face-to-face conversation.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon evidence">Evidence</span>
+        <div class="cred-content"><strong>Research Confirms the Cue Reduction Problem</strong>Multiple communication studies show that richer channels (video, voice, in-person) reduce ambiguity because more information reaches the brain. Text strips away 60–90% of emotional context.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon counter">Counterpoint</span>
+        <div class="cred-content"><strong>Texting Has Real Advantages</strong>Text communication allows reflection before responding, creates written records, removes social pressure, and enables asynchronous conversation — all genuine benefits in the right context.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon conclusion">Conclusion</span>
+        <div class="cred-content"><strong>Match the Medium to the Message</strong>Neither format is universally better. The key is awareness: use voice or face-to-face for emotional or complex topics, and text for practical, low-stakes exchanges.</div>
+      </div>
+    </div>
+    <hr class="section-rule"/>
     <div class="section">
       <div class="section-number">Section 01</div>
       <h2>Why Face-to-Face Communication Feels Different</h2>
@@ -770,6 +968,22 @@
       <p><strong style="color:#f5f0e8">Texting gives convenience. Face-to-face gives context.</strong></p>
       <p>The more emotional or important the conversation becomes, the more context matters. Communication problems are not always caused by bad intentions — sometimes the missing information is the problem itself.</p>
     </div>
+
+    <div class="sources-section">
+      <div class="sources-label">Sources & References</div>
+      <div class="source-category">
+        <div class="source-category-title">🔬 Research Papers & Studies</div>
+        <div class="source-item"><span class="source-num">01</span><a href="https://en.wikipedia.org/wiki/Media_richness_theory" target="_blank">Media Richness Theory — Daft & Lengel (1986)<span class="source-type">Academic Research · Communication Theory</span></a></div>
+        <div class="source-item"><span class="source-num">02</span><a href="https://en.wikipedia.org/wiki/Computer-mediated_communication" target="_blank">Computer-Mediated Communication — Research Overview<span class="source-type">Academic Reference · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">03</span><a href="https://en.wikipedia.org/wiki/Nonverbal_communication" target="_blank">Nonverbal Communication — Research and Studies<span class="source-type">Psychology Reference · Wikipedia</span></a></div>
+      </div>
+      <div class="source-category">
+        <div class="source-category-title">📱 Digital Communication</div>
+        <div class="source-item"><span class="source-num">04</span><a href="https://en.wikipedia.org/wiki/Emoticon" target="_blank">Emoticons and Emoji — How They Partially Restore Tone<span class="source-type">Communication Research · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">05</span><a href="https://en.wikipedia.org/wiki/Miscommunication" target="_blank">Miscommunication — Causes and Types<span class="source-type">Communication Reference · Wikipedia</span></a></div>
+      </div>
+    </div>
+
   </article>
 </div>
 
@@ -828,8 +1042,7 @@
 </footer>
 
 <script>
-function showPage(name) {
-  // comm is an alias for psychology
+function showPage(name, anchor) {
   if(name==='comm') name='psychology';
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
@@ -837,7 +1050,14 @@ function showPage(name) {
   if(pg) pg.classList.add('active');
   const nav = document.getElementById('nav-'+name);
   if(nav) nav.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  if(anchor) {
+    setTimeout(()=>{
+      const el = document.getElementById(anchor);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 100);
+  } else {
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
 }
 
 // Progress bar
@@ -857,7 +1077,7 @@ async function sendMsg(nId,eId,mId,fsId) {
   event.target.textContent='Sending...';
   event.target.disabled=true;
   try{
-    await fetch('https://formspree.io/f/decoranmichael11@gmail.com',{
+    await fetch('https://formspree.io/f/xojbzpwr',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({name,email,message})
