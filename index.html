@@ -233,6 +233,7 @@
   <a onclick="showPage('science')" id="nav-science">Science</a>
   <a onclick="showPage('theology')" id="nav-theology">Theology</a>
   <a onclick="showPage('psychology')" id="nav-psychology">Psychology</a>
+  <a onclick="showPage('mystery')" id="nav-mystery">Mystery</a>
   <a onclick="showPage('about')" id="nav-about">About</a>
   <a onclick="showPage('contact')" id="nav-contact">Contact</a>
 </nav>
@@ -275,6 +276,11 @@
           <div class="icon">👤</div>
           <div class="name">About FactVault</div>
           <div class="desc">Who is behind the research and how to reach us.</div>
+        </div>
+        <div class="topic-block" onclick="showPage('mystery')">
+          <div class="icon">❓</div>
+          <div class="name">Mystery & Philosophy</div>
+          <div class="desc">Questions at the edge of human understanding — what we don't know we don't know.</div>
         </div>
         <div class="topic-block" onclick="showPage('contact')">
           <div class="icon">✉️</div>
@@ -327,7 +333,17 @@
       </div>
     </div>
 
-    <div class="post-card" onclick="showPage('history')">
+    <div class="post-card" onclick="showPage('mystery')">
+      <img class="post-card-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgODAwIDM2MCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImRlZXBiZyIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNzAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA1MDUxMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwMDAwMDUiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3cxIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojM2ExYTZhO3N0b3Atb3BhY2l0eTowLjUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojM2ExYTZhO3N0b3Atb3BhY2l0eTowIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjM2MCIgZmlsbD0idXJsKCNkZWVwYmcpIi8+CiAgPCEtLSBDb25jZW50cmljIHF1ZXN0aW9uIHJpbmdzIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjE4MCIgcj0iMTYwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxYTBhM2EiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCw2Ii8+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTgwIiByPSIxMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJhMTA1MCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzLDUiLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIxODAiIHI9IjgwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzYTFhNmEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSIyLDQiLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIxODAiIHI9IjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1YTJhOWEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxlbGxpcHNlIGN4PSI0MDAiIGN5PSIxODAiIHJ4PSIxNjAiIHJ5PSIxNjAiIGZpbGw9InVybCgjZ2xvdzEpIi8+CiAgPCEtLSBDZW50ZXIga25vd24gem9uZSAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIxODAiIHI9IjM4IiBmaWxsPSIjMWEwYTNhIiBvcGFjaXR5PSIwLjgiLz4KICA8dGV4dCB4PSI0MDAiIHk9IjE3NiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI0Q0QTA1NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5LTk9XTjwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjE5MCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI0Q0QTA1NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5RVUVTVElPTlM8L3RleHQ+CiAgPCEtLSBSaW5nIGxhYmVscyAtLT4KICA8dGV4dCB4PSI0MDAiIHk9IjEwOCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5IiBmaWxsPSIjODg2NmNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBvcGFjaXR5PSIwLjgiPktOT1dOIFVOS05PV05TPC90ZXh0PgogIDx0ZXh0IHg9IjQwMCIgeT0iNjIiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzU1NDRhYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgb3BhY2l0eT0iMC43Ij5VTktOT1dOIFVOS05PV05TPC90ZXh0PgogIDx0ZXh0IHg9IjQwMCIgeT0iMjYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzMzMjI2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgb3BhY2l0eT0iMC41Ij5CRVlPTkQgSFVNQU4gQ09HTklUSU9OPzwvdGV4dD4KICA8IS0tIEZsb2F0aW5nIHF1ZXN0aW9uIG1hcmtzIC0tPgogIDx0ZXh0IHg9IjIyMCIgeT0iMTMwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzU1MzNhYSIgb3BhY2l0eT0iMC40Ij4/PC90ZXh0PgogIDx0ZXh0IHg9IjU0MCIgeT0iMTUwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzQ0MjJhYSIgb3BhY2l0eT0iMC4zIj4/PC90ZXh0PgogIDx0ZXh0IHg9IjMwMCIgeT0iMjcwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY2NDRiYiIgb3BhY2l0eT0iMC40Ij4/PC90ZXh0PgogIDx0ZXh0IHg9IjQ4MCIgeT0iMjkwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzMzMTFhYSIgb3BhY2l0eT0iMC4zIj4/PC90ZXh0PgogIDx0ZXh0IHg9IjE2MCIgeT0iMjIwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzc3NTVjYyIgb3BhY2l0eT0iMC40Ij4/PC90ZXh0PgogIDx0ZXh0IHg9IjYxMCIgeT0iMjQwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzU1MzNiYiIgb3BhY2l0eT0iMC4zIj4/PC90ZXh0PgogIDx0ZXh0IHg9IjM1MCIgeT0iMzQwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzQ0MjJiYiIgb3BhY2l0eT0iMC4zIj4/PC90ZXh0PgogIDwhLS0gU3RhcnMgLS0+CiAgPGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41Ii8+CiAgPGNpcmNsZSBjeD0iNzAwIiBjeT0iODAiIHI9IjEiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIzMDAiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMyIvPgogIDxjaXJjbGUgY3g9IjczMCIgY3k9IjI5MCIgcj0iMSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNCIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iMTgwIiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zIi8+CiAgPGNpcmNsZSBjeD0iNzUwIiBjeT0iMTYwIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQiLz4KICA8IS0tIENhcHRpb24gLS0+CiAgPHJlY3QgeD0iMCIgeT0iMzMyIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjI4IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjciLz4KICA8dGV4dCB4PSI0MDAiIHk9IjM1MSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM4ODY2Y2MiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+VGhlIEtub3duLCBVbmtub3duIFVua25vd25zLCBhbmQgV2hhdCBMaWVzIEJleW9uZCDigJQgRmFjdFZhdWx0IFJlc2VhcmNoPC90ZXh0Pgo8L3N2Zz4=" alt="Unknown unknowns"/>
+      <div class="post-card-body">
+        <div class="post-card-cat">❓ Mystery · Philosophy</div>
+        <div class="post-card-title">What Questions Are Humans Not Asking Yet?</div>
+        <div class="post-card-excerpt">History shows discoveries follow better questions — not just better answers. Are there important questions humanity is still incapable of asking?</div>
+        <div class="post-card-meta">June 2025 · 7 min read</div>
+      </div>
+    </div>
+
+        <div class="post-card" onclick="showPage('history')">
       <img class="post-card-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgODAwIDM2MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwYTAwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojOEIxQTFBIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I0Q0QTA1NyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2xvdyIgeDE9IjUwJSIgeTE9IjAlIiB4Mj0iNTAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNGRkQ3MDA7c3RvcC1vcGFjaXR5OjAuMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNGRkQ3MDA7c3RvcC1vcGFjaXR5OjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iMzYwIiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8IS0tIEdsb3cgYmVoaW5kIGNyb3NzIC0tPgogIDxlbGxpcHNlIGN4PSI0MDAiIGN5PSIxNjAiIHJ4PSIxMjAiIHJ5PSIxODAiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8IS0tIEhpbGxzIHNpbGhvdWV0dGUgLS0+CiAgPGVsbGlwc2UgY3g9IjE1MCIgY3k9IjM4MCIgcng9IjIyMCIgcnk9IjEwMCIgZmlsbD0iIzBmMDgwMCIvPgogIDxlbGxpcHNlIGN4PSI2NTAiIGN5PSIzODAiIHJ4PSIyMjAiIHJ5PSIxMDAiIGZpbGw9IiMwZjA4MDAiLz4KICA8ZWxsaXBzZSBjeD0iNDAwIiBjeT0iNDAwIiByeD0iMzAwIiByeT0iMTIwIiBmaWxsPSIjMGYwODAwIi8+CiAgPCEtLSBNYWluIGNyb3NzIC0tPgogIDxyZWN0IHg9IjM4OCIgeT0iNjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyMjAiIGZpbGw9IiMxYTBhMDAiLz4KICA8cmVjdCB4PSIzMjAiIHk9IjExNSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzFhMGEwMCIvPgogIDwhLS0gVHdvIHNtYWxsZXIgY3Jvc3NlcyAtLT4KICA8cmVjdCB4PSIyMTgiIHk9IjExMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0MCIgZmlsbD0iIzFhMGEwMCIgb3BhY2l0eT0iMC43Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMzgiIHdpZHRoPSI4NiIgaGVpZ2h0PSIxMyIgZmlsbD0iIzFhMGEwMCIgb3BhY2l0eT0iMC43Ii8+CiAgPHJlY3QgeD0iNTY4IiB5PSIxMTAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNDAiIGZpbGw9IiMxYTBhMDAiIG9wYWNpdHk9IjAuNyIvPgogIDxyZWN0IHg9IjUzMiIgeT0iMTM4IiB3aWR0aD0iODYiIGhlaWdodD0iMTMiIGZpbGw9IiMxYTBhMDAiIG9wYWNpdHk9IjAuNyIvPgogIDwhLS0gU3RhcnMgLS0+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iNDAiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjI1IiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iNjAwIiBjeT0iMzAiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjcwMCIgY3k9IjUwIiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI3MCIgcj0iMSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9Ijc1MCIgY3k9IjIwIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjciLz4KICA8IS0tIENhcHRpb24gYXJlYSAtLT4KICA8cmVjdCB4PSIwIiB5PSIzMjAiIHdpZHRoPSI4MDAiIGhlaWdodD0iNDAiIGZpbGw9IiMwZjA4MDAiIG9wYWNpdHk9IjAuNSIvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMzQ2IiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iI0Q0QTA1NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5UaGUgQ3J1Y2lmaXhpb24g4oCUIEhpc3RvcmljYWwgQXJ0d29yayBSZWZlcmVuY2UgwrcgRmFjdFZhdWx0IFJlc2VhcmNoPC90ZXh0Pgo8L3N2Zz4=" alt="Crucifixion"/>
       <div class="post-card-body">
         <div class="post-card-cat">📜 History · Theology</div>
@@ -989,6 +1005,177 @@
 
 <!-- ══ COMM (alias) ══ -->
 <div class="page" id="page-comm" style="display:none"></div>
+
+<!-- ══ MYSTERY ══ -->
+<div class="page" id="page-mystery">
+  <div class="hero">
+    <div class="hero-category">Mystery · Philosophy · Human Cognition</div>
+    <h1>What Questions Are Humans<br/><em>Not Asking Yet?</em></h1>
+    <p class="hero-subtitle">The Unknown Unknowns — The Greatest Limitation May Not Be Missing Answers</p>
+    <div class="hero-meta">
+      <span class="meta-chip"><strong>FactVault</strong> Research Desk</span>
+      <span class="meta-dot"></span><span class="meta-chip">June 2025</span>
+      <span class="meta-dot"></span><span class="meta-chip">7 min read</span>
+    </div>
+  </div>
+  <article class="article-body">
+    <img class="article-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgODAwIDM2MCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImRlZXBiZyIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNzAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA1MDUxMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwMDAwMDUiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3cxIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojM2ExYTZhO3N0b3Atb3BhY2l0eTowLjUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojM2ExYTZhO3N0b3Atb3BhY2l0eTowIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjM2MCIgZmlsbD0idXJsKCNkZWVwYmcpIi8+CiAgPCEtLSBDb25jZW50cmljIHF1ZXN0aW9uIHJpbmdzIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjE4MCIgcj0iMTYwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxYTBhM2EiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCw2Ii8+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTgwIiByPSIxMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJhMTA1MCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzLDUiLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIxODAiIHI9IjgwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzYTFhNmEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSIyLDQiLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIxODAiIHI9IjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1YTJhOWEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxlbGxpcHNlIGN4PSI0MDAiIGN5PSIxODAiIHJ4PSIxNjAiIHJ5PSIxNjAiIGZpbGw9InVybCgjZ2xvdzEpIi8+CiAgPCEtLSBDZW50ZXIga25vd24gem9uZSAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIxODAiIHI9IjM4IiBmaWxsPSIjMWEwYTNhIiBvcGFjaXR5PSIwLjgiLz4KICA8dGV4dCB4PSI0MDAiIHk9IjE3NiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI0Q0QTA1NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5LTk9XTjwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjE5MCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI0Q0QTA1NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5RVUVTVElPTlM8L3RleHQ+CiAgPCEtLSBSaW5nIGxhYmVscyAtLT4KICA8dGV4dCB4PSI0MDAiIHk9IjEwOCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5IiBmaWxsPSIjODg2NmNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBvcGFjaXR5PSIwLjgiPktOT1dOIFVOS05PV05TPC90ZXh0PgogIDx0ZXh0IHg9IjQwMCIgeT0iNjIiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzU1NDRhYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgb3BhY2l0eT0iMC43Ij5VTktOT1dOIFVOS05PV05TPC90ZXh0PgogIDx0ZXh0IHg9IjQwMCIgeT0iMjYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzMzMjI2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgb3BhY2l0eT0iMC41Ij5CRVlPTkQgSFVNQU4gQ09HTklUSU9OPzwvdGV4dD4KICA8IS0tIEZsb2F0aW5nIHF1ZXN0aW9uIG1hcmtzIC0tPgogIDx0ZXh0IHg9IjIyMCIgeT0iMTMwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzU1MzNhYSIgb3BhY2l0eT0iMC40Ij4/PC90ZXh0PgogIDx0ZXh0IHg9IjU0MCIgeT0iMTUwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzQ0MjJhYSIgb3BhY2l0eT0iMC4zIj4/PC90ZXh0PgogIDx0ZXh0IHg9IjMwMCIgeT0iMjcwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY2NDRiYiIgb3BhY2l0eT0iMC40Ij4/PC90ZXh0PgogIDx0ZXh0IHg9IjQ4MCIgeT0iMjkwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzMzMTFhYSIgb3BhY2l0eT0iMC4zIj4/PC90ZXh0PgogIDx0ZXh0IHg9IjE2MCIgeT0iMjIwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzc3NTVjYyIgb3BhY2l0eT0iMC40Ij4/PC90ZXh0PgogIDx0ZXh0IHg9IjYxMCIgeT0iMjQwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzU1MzNiYiIgb3BhY2l0eT0iMC4zIj4/PC90ZXh0PgogIDx0ZXh0IHg9IjM1MCIgeT0iMzQwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzQ0MjJiYiIgb3BhY2l0eT0iMC4zIj4/PC90ZXh0PgogIDwhLS0gU3RhcnMgLS0+CiAgPGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41Ii8+CiAgPGNpcmNsZSBjeD0iNzAwIiBjeT0iODAiIHI9IjEiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIzMDAiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMyIvPgogIDxjaXJjbGUgY3g9IjczMCIgY3k9IjI5MCIgcj0iMSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNCIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iMTgwIiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zIi8+CiAgPGNpcmNsZSBjeD0iNzUwIiBjeT0iMTYwIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQiLz4KICA8IS0tIENhcHRpb24gLS0+CiAgPHJlY3QgeD0iMCIgeT0iMzMyIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjI4IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjciLz4KICA8dGV4dCB4PSI0MDAiIHk9IjM1MSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM4ODY2Y2MiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+VGhlIEtub3duLCBVbmtub3duIFVua25vd25zLCBhbmQgV2hhdCBMaWVzIEJleW9uZCDigJQgRmFjdFZhdWx0IFJlc2VhcmNoPC90ZXh0Pgo8L3N2Zz4=" alt="Unknown unknowns and human cognition"/>
+    <p class="img-caption">The Known, Unknown Unknowns, and What Lies Beyond — FactVault Research</p>
+
+    <div class="badge-row">
+      <span class="badge badge-mystery">Mystery</span>
+      <span class="badge badge-philosophy">Philosophy</span>
+      <span class="badge badge-science">Cognitive Science</span>
+      <span class="badge badge-history">History of Science</span>
+    </div>
+
+    <div class="abstract">
+      <div class="abstract-label">Introduction</div>
+      <p>Humans have always asked big questions. What happens after death? Does God exist? Are we alone in the universe? But what if humanity's greatest limitation is not the lack of answers? What if the real limitation is <em>the questions themselves?</em></p>
+    </div>
+
+    <div class="credibility-block">
+      <div class="cred-step">
+        <span class="cred-icon">Claim</span>
+        <div class="cred-content"><strong>There Are Questions Humans Are Not Yet Capable of Asking</strong>History shows that major discoveries often required entirely new frameworks of questioning — not just new answers to existing questions.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon evidence">Evidence</span>
+        <div class="cred-content"><strong>History Repeatedly Confirms This Pattern</strong>People once never asked "Can invisible organisms cause disease?" — until germ theory. Nobody asked "Can space bend?" — until general relativity. The questions came first, discoveries followed. Each era assumed it was asking the right questions.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon counter">Counterpoint</span>
+        <div class="cred-content"><strong>Perhaps Unknown Questions Don't Meaningfully Exist</strong>Some philosophers argue: if humans cannot ask a question, how could they know it exists? Others suggest humans constantly generate new questions naturally — there may be no permanent cognitive barrier, only temporary tool limitations.</div>
+      </div>
+      <div class="cred-step">
+        <span class="cred-icon conclusion">Conclusion</span>
+        <div class="cred-content"><strong>The Unknown May Begin at the Edge of Human Understanding</strong>The evidence from science, history, and technological progress suggests important questions remain undiscovered — not because reality hides them, but because human senses, intelligence, language, and technology may still be incomplete.</div>
+      </div>
+    </div>
+    <hr class="section-rule"/>
+
+    <div class="section">
+      <div class="section-number">Section 01</div>
+      <h2>Questions Limited By Human Senses</h2>
+      <p>Humans experience reality through limited biological systems. We see only a small part of the electromagnetic spectrum. We hear only certain frequencies. We detect only a narrow range of environmental information.</p>
+      <p>This creates an uncomfortable possibility: <em>Could parts of reality exist outside the boundaries of our senses?</em></p>
+      <div class="pull-quote">
+        <p>"A fish living underwater may never naturally ask what air feels like. Humans may have similar limitations."</p>
+        <cite>— FactVault Research</cite>
+      </div>
+      <p>Perhaps reality contains things our biology simply cannot detect — not because they are supernatural, but because evolution did not need us to perceive them.</p>
+      <a class="source-pill" href="https://en.wikipedia.org/wiki/Electromagnetic_spectrum" target="_blank">Wikipedia: Electromagnetic Spectrum</a>
+      <a class="source-pill" href="https://en.wikipedia.org/wiki/Sensory_threshold" target="_blank">Wikipedia: Sensory Threshold</a>
+    </div>
+
+    <hr class="section-rule"/>
+
+    <div class="section">
+      <div class="section-number">Section 02</div>
+      <h2>Questions Limited By Human Intelligence</h2>
+      <p>Humans often assume intelligence automatically leads to understanding. But intelligence itself may have limits.</p>
+      <div class="fact-grid">
+        <div class="fact-card"><div class="stat">🐕</div><div class="label">A dog cannot understand calculus — an intelligence barrier</div></div>
+        <div class="fact-card"><div class="stat">🐜</div><div class="label">An ant cannot understand astronomy — a cognition ceiling</div></div>
+      </div>
+      <p>If lower intelligence creates barriers for other species, could higher barriers also exist for humans? Maybe some truths require forms of cognition humans do not possess. If that is true, certain questions may remain <strong>permanently hidden</strong> — not from the universe, but from our minds.</p>
+      <a class="source-pill" href="https://en.wikipedia.org/wiki/Cognitive_limitations" target="_blank">Wikipedia: Cognitive Limitations</a>
+      <a class="source-pill" href="https://en.wikipedia.org/wiki/Bounded_rationality" target="_blank">Wikipedia: Bounded Rationality</a>
+    </div>
+
+    <hr class="section-rule"/>
+
+    <div class="section">
+      <div class="section-number">Section 03</div>
+      <h2>Questions Limited By Technology</h2>
+      <p>Human knowledge repeatedly expanded when tools improved.</p>
+      <div class="fact-grid">
+        <div class="fact-card"><div class="stat">🔬</div><div class="label">Microscopes changed medicine entirely</div></div>
+        <div class="fact-card"><div class="stat">🔭</div><div class="label">Telescopes changed astronomy forever</div></div>
+        <div class="fact-card"><div class="stat">💻</div><div class="label">Computers changed mathematics</div></div>
+        <div class="fact-card"><div class="stat">⚛️</div><div class="label">Particle accelerators changed physics</div></div>
+      </div>
+      <p>This suggests a powerful possibility: <em>maybe some questions cannot even be discovered until future technologies exist.</em> What humans call mystery today may simply be missing instruments.</p>
+      <a class="source-pill" href="https://en.wikipedia.org/wiki/History_of_science" target="_blank">Wikipedia: History of Science</a>
+      <a class="source-pill" href="https://en.wikipedia.org/wiki/Scientific_revolution" target="_blank">Wikipedia: Scientific Revolution</a>
+    </div>
+
+    <hr class="section-rule"/>
+
+    <div class="section">
+      <div class="section-number">Section 04</div>
+      <h2>Hidden Questions That May Already Exist Around Us</h2>
+      <p>Many possible hidden questions may already surround us — we simply lack the framework to ask them:</p>
+      <ul class="findings">
+        <li>Are there <strong>forms of life</strong> we currently cannot detect?</li>
+        <li>Are there <strong>forces we mistake for randomness</strong>?</li>
+        <li>Are we asking <strong>consciousness the wrong questions</strong>?</li>
+        <li>Are our <strong>scientific assumptions</strong> hiding discoveries?</li>
+        <li>Are there <strong>dimensions or structures</strong> beyond direct observation?</li>
+      </ul>
+      <p>The strange part is this: if we already knew these questions, they would no longer be unknown.</p>
+    </div>
+
+    <hr class="section-rule"/>
+
+    <div class="section">
+      <div class="section-number">Evidence From History</div>
+      <h2>How Wrong Frameworks Blocked the Right Questions</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">Before ~1850s</div>
+          <div class="tl-event">People believed diseases came from "bad air" (miasma theory) — the question "Can invisible organisms cause illness?" was never asked</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Before ~1543</div>
+          <div class="tl-event">People believed the universe revolved around Earth — questions about stellar distance and cosmic scale were impossible in that framework</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Before ~1900s</div>
+          <div class="tl-event">People believed matter was continuous — the question "What if particles behave differently from everyday objects?" had no framework to exist in</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Before ~1915</div>
+          <div class="tl-event">People believed space was fixed — "Can space itself bend?" was an unaskable question until Einstein provided the framework</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Today</div>
+          <div class="tl-event">What frameworks do we currently hold that prevent us from asking the next generation of questions?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="conclusion-box">
+      <div class="label">Conclusion</div>
+      <h2>The Unknown Begins at the Edge of Human Understanding</h2>
+      <p>Human history suggests the greatest obstacle to knowledge is often not missing answers — it is <strong style="color:#f5f0e8">missing questions.</strong></p>
+      <p>The evidence from science, history, and technological progress points toward one conclusion: there are probably important questions humans are not asking yet. Not because reality intentionally hides them. But because human senses, intelligence, language, and technology may still be incomplete.</p>
+      <p><strong style="color:#f5f0e8">The unknown may not begin somewhere far away in space. It may begin at the edge of human understanding itself.</strong></p>
+    </div>
+
+    <div class="sources-section">
+      <div class="sources-label">Sources &amp; References</div>
+      <div class="source-category">
+        <div class="source-category-title">📜 History of Science</div>
+        <div class="source-item"><span class="source-num">01</span><a href="https://en.wikipedia.org/wiki/History_of_science" target="_blank">History of Science — Major Paradigm Shifts<span class="source-type">Academic Reference · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">02</span><a href="https://en.wikipedia.org/wiki/Germ_theory_of_disease" target="_blank">Germ Theory of Disease — Discovery and History<span class="source-type">Medical History · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">03</span><a href="https://en.wikipedia.org/wiki/Copernican_Revolution" target="_blank">Copernican Revolution — Heliocentric Model<span class="source-type">History of Science · Wikipedia</span></a></div>
+      </div>
+      <div class="source-category">
+        <div class="source-category-title">🧠 Cognitive Science & Philosophy</div>
+        <div class="source-item"><span class="source-num">04</span><a href="https://en.wikipedia.org/wiki/There_are_known_knowns" target="_blank">Known Knowns / Unknown Unknowns — Epistemological Framework<span class="source-type">Philosophy · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">05</span><a href="https://en.wikipedia.org/wiki/Bounded_rationality" target="_blank">Bounded Rationality — Limits of Human Cognition<span class="source-type">Cognitive Science · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">06</span><a href="https://en.wikipedia.org/wiki/Philosophy_of_science" target="_blank">Philosophy of Science — Frameworks and Limitations<span class="source-type">Academic Reference · Wikipedia</span></a></div>
+      </div>
+      <div class="source-category">
+        <div class="source-category-title">🔬 Technology & Discovery</div>
+        <div class="source-item"><span class="source-num">07</span><a href="https://en.wikipedia.org/wiki/Scientific_revolution" target="_blank">Scientific Revolution — How New Tools Changed Questions<span class="source-type">History of Science · Wikipedia</span></a></div>
+        <div class="source-item"><span class="source-num">08</span><a href="https://en.wikipedia.org/wiki/Electromagnetic_spectrum" target="_blank">Electromagnetic Spectrum — What Human Eyes Cannot See<span class="source-type">Physics Reference · Wikipedia</span></a></div>
+      </div>
+    </div>
+
+  </article>
+</div>
 
 <!-- ══ ABOUT ══ -->
 <div class="page" id="page-about">
