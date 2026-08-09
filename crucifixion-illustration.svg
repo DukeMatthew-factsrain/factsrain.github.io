@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a0a00"/>
+      <stop offset="60%" style="stop-color:#8B1A1A"/>
+      <stop offset="100%" style="stop-color:#D4A057"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#FFD700;stop-opacity:0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="360" fill="url(#sky)"/>
+  <!-- Glow behind cross -->
+  <ellipse cx="400" cy="160" rx="120" ry="180" fill="url(#glow)"/>
+  <!-- Hills silhouette -->
+  <ellipse cx="150" cy="380" rx="220" ry="100" fill="#0f0800"/>
+  <ellipse cx="650" cy="380" rx="220" ry="100" fill="#0f0800"/>
+  <ellipse cx="400" cy="400" rx="300" ry="120" fill="#0f0800"/>
+  <!-- Main cross -->
+  <rect x="388" y="60" width="24" height="220" fill="#1a0a00"/>
+  <rect x="320" y="115" width="160" height="22" fill="#1a0a00"/>
+  <!-- Two smaller crosses -->
+  <rect x="218" y="110" width="14" height="140" fill="#1a0a00" opacity="0.7"/>
+  <rect x="182" y="138" width="86" height="13" fill="#1a0a00" opacity="0.7"/>
+  <rect x="568" y="110" width="14" height="140" fill="#1a0a00" opacity="0.7"/>
+  <rect x="532" y="138" width="86" height="13" fill="#1a0a00" opacity="0.7"/>
+  <!-- Stars -->
+  <circle cx="100" cy="40" r="1.5" fill="white" opacity="0.8"/>
+  <circle cx="200" cy="25" r="1" fill="white" opacity="0.6"/>
+  <circle cx="600" cy="30" r="1.5" fill="white" opacity="0.8"/>
+  <circle cx="700" cy="50" r="1" fill="white" opacity="0.6"/>
+  <circle cx="50" cy="70" r="1" fill="white" opacity="0.5"/>
+  <circle cx="750" cy="20" r="1.5" fill="white" opacity="0.7"/>
+  <!-- Caption area -->
+  <rect x="0" y="320" width="800" height="40" fill="#0f0800" opacity="0.5"/>
+  <text x="400" y="346" font-family="Georgia,serif" font-size="13" fill="#D4A057" text-anchor="middle" font-style="italic">The Crucifixion — Historical Artwork Reference · FactVault Research</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#1a2a4a"/>
+      <stop offset="100%" style="stop-color:#0a0f1a"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#1a3a6a"/>
+      <stop offset="40%" style="stop-color:#2255aa"/>
+      <stop offset="70%" style="stop-color:#1a4488"/>
+      <stop offset="100%" style="stop-color:#0a2244"/>
+    </radialGradient>
+    <radialGradient id="pupil" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" style="stop-color:#222"/>
+      <stop offset="100%" style="stop-color:#000"/>
+    </radialGradient>
+    <radialGradient id="highlight" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" style="stop-color:white;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:white;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="360" fill="url(#bg)"/>
+  <!-- Eye white -->
+  <ellipse cx="400" cy="175" rx="240" ry="130" fill="#f0ece4"/>
+  <!-- Iris -->
+  <circle cx="400" cy="175" r="95" fill="url(#iris)"/>
+  <!-- Iris texture lines -->
+  <circle cx="400" cy="175" r="95" fill="none" stroke="#3366bb" stroke-width="0.5" opacity="0.4"/>
+  <line x1="400" y1="80" x2="400" y2="270" stroke="#1a3a6a" stroke-width="0.5" opacity="0.3"/>
+  <line x1="305" y1="175" x2="495" y2="175" stroke="#1a3a6a" stroke-width="0.5" opacity="0.3"/>
+  <line x1="332" y1="107" x2="468" y2="243" stroke="#1a3a6a" stroke-width="0.5" opacity="0.3"/>
+  <line x1="332" y1="243" x2="468" y2="107" stroke="#1a3a6a" stroke-width="0.5" opacity="0.3"/>
+  <!-- Pupil -->
+  <circle cx="400" cy="175" r="48" fill="url(#pupil)"/>
+  <!-- Highlight reflection -->
+  <ellipse cx="378" cy="155" rx="14" ry="10" fill="url(#highlight)"/>
+  <ellipse cx="422" cy="190" rx="6" ry="4" fill="white" opacity="0.3"/>
+  <!-- Veins -->
+  <path d="M 175 155 Q 280 165 310 175" stroke="#cc4444" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M 180 200 Q 270 185 308 178" stroke="#cc4444" stroke-width="1" fill="none" opacity="0.4"/>
+  <path d="M 610 160 Q 510 168 492 175" stroke="#cc4444" stroke-width="1" fill="none" opacity="0.5"/>
+  <!-- Eyelid top -->
+  <path d="M 160 175 Q 280 60 400 60 Q 520 60 640 175" stroke="#c8a882" stroke-width="2" fill="#c8a882"/>
+  <!-- Eyelid bottom -->
+  <path d="M 160 175 Q 280 270 400 270 Q 520 270 640 175" stroke="#c8a882" stroke-width="2" fill="#c8a882"/>
+  <!-- Lashes top -->
+  <path d="M 165 172 Q 160 155 158 140" stroke="#333" stroke-width="2" fill="none"/>
+  <path d="M 210 130 Q 208 112 210 98" stroke="#333" stroke-width="2" fill="none"/>
+  <path d="M 270 95 Q 272 78 278 65" stroke="#333" stroke-width="2" fill="none"/>
+  <path d="M 340 72 Q 345 55 355 44" stroke="#333" stroke-width="2" fill="none"/>
+  <path d="M 400 68 Q 400 50 402 38" stroke="#333" stroke-width="2" fill="none"/>
+  <path d="M 460 72 Q 458 54 452 42" stroke="#333" stroke-width="2" fill="none"/>
+  <path d="M 530 95 Q 530 77 525 65" stroke="#333" stroke-width="2" fill="none"/>
+  <path d="M 590 130 Q 595 113 598 100" stroke="#333" stroke-width="2" fill="none"/>
+  <path d="M 635 172 Q 642 155 645 140" stroke="#333" stroke-width="2" fill="none"/>
+  <!-- Labels -->
+  <line x1="495" y1="125" x2="580" y2="90" stroke="#D4A057" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="585" y="87" font-family="monospace" font-size="11" fill="#D4A057">IRIS</text>
+  <line x1="448" y1="155" x2="560" y2="130" stroke="#D4A057" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="565" y="127" font-family="monospace" font-size="11" fill="#D4A057">PUPIL</text>
+  <line x1="310" y1="165" x2="200" y2="130" stroke="#D4A057" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="100" y="127" font-family="monospace" font-size="11" fill="#D4A057">VITREOUS</text>
+  <text x="108" y="141" font-family="monospace" font-size="11" fill="#D4A057">HUMOR</text>
+  <line x1="400" y1="270" x2="400" y2="310" stroke="#D4A057" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="330" y="325" font-family="monospace" font-size="11" fill="#D4A057">RETINA (where floaters cast shadows)</text>
+  <!-- Caption -->
+  <rect x="0" y="335" width="800" height="25" fill="#0a0f1a" opacity="0.7"/>
+  <text x="400" y="352" font-family="Georgia,serif" font-size="12" fill="#D4A057" text-anchor="middle" font-style="italic">Anatomy of the Human Eye · Floaters cast shadows on the Retina · FactVault Science</text>
+</svg>

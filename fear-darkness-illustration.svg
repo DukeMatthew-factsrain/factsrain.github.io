@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
+  <defs>
+    <radialGradient id="room" cx="30%" cy="40%" r="60%">
+      <stop offset="0%" style="stop-color:#1a0f08"/>
+      <stop offset="100%" style="stop-color:#000000"/>
+    </radialGradient>
+    <radialGradient id="light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#fff8e0;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#fff8e0;stop-opacity:0"/>
+    </radialGradient>
+    <radialGradient id="brain" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" style="stop-color:#3a1a2a"/>
+      <stop offset="100%" style="stop-color:#1a0a14"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="360" fill="url(#room)"/>
+  <!-- Dim light source -->
+  <ellipse cx="240" cy="180" rx="200" ry="160" fill="url(#light)"/>
+  <!-- Shadow figure in corner -->
+  <ellipse cx="650" cy="340" rx="60" ry="15" fill="#111" opacity="0.8"/>
+  <rect x="630" y="160" width="40" height="170" rx="8" fill="#111" opacity="0.85"/>
+  <ellipse cx="650" cy="155" rx="28" ry="32" fill="#111" opacity="0.85"/>
+  <!-- Arms -->
+  <path d="M 630 200 Q 590 220 570 240" stroke="#111" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 670 200 Q 710 190 720 210" stroke="#111" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.8"/>
+  <!-- Glowing eyes -->
+  <ellipse cx="641" cy="150" rx="5" ry="3" fill="#cc2200" opacity="0.7"/>
+  <ellipse cx="659" cy="150" rx="5" ry="3" fill="#cc2200" opacity="0.7"/>
+  <!-- Brain silhouette left side -->
+  <path d="M 80 120 Q 100 80 140 90 Q 160 60 200 80 Q 230 60 250 90 Q 270 80 270 120 Q 290 150 260 180 Q 250 210 220 200 Q 200 220 180 200 Q 160 220 140 200 Q 110 210 100 180 Q 70 150 80 120Z" fill="url(#brain)" opacity="0.6" stroke="#3a1a2a" stroke-width="1"/>
+  <!-- Neural connections in brain -->
+  <circle cx="150" cy="130" r="3" fill="#D4A057" opacity="0.5"/>
+  <circle cx="200" cy="110" r="3" fill="#D4A057" opacity="0.4"/>
+  <circle cx="230" cy="145" r="3" fill="#D4A057" opacity="0.5"/>
+  <circle cx="175" cy="165" r="3" fill="#c0392b" opacity="0.6"/>
+  <line x1="150" y1="130" x2="200" y2="110" stroke="#D4A057" stroke-width="0.8" opacity="0.3"/>
+  <line x1="200" y1="110" x2="230" y2="145" stroke="#D4A057" stroke-width="0.8" opacity="0.3"/>
+  <line x1="175" y1="165" x2="150" y2="130" stroke="#c0392b" stroke-width="0.8" opacity="0.4"/>
+  <!-- Text -->
+  <text x="175" y="260" font-family="Georgia,serif" font-size="13" fill="#888" text-anchor="middle" font-style="italic">BRAIN</text>
+  <text x="650" y="140" font-family="Georgia,serif" font-size="13" fill="#440000" text-anchor="middle" font-style="italic">?</text>
+  <!-- Arrow brain to shadow -->
+  <path d="M 275 170 Q 400 130 570 160" stroke="#D4A057" stroke-width="1" fill="none" stroke-dasharray="5,4" opacity="0.4"/>
+  <text x="400" y="125" font-family="monospace" font-size="10" fill="#D4A057" text-anchor="middle" opacity="0.6">Expectation Bias</text>
+  <!-- Caption -->
+  <rect x="0" y="332" width="800" height="28" fill="#000" opacity="0.7"/>
+  <text x="400" y="351" font-family="Georgia,serif" font-size="12" fill="#D4A057" text-anchor="middle" font-style="italic">Fear, Darkness and the Mind — Psychology · FactVault Research</text>
+</svg>

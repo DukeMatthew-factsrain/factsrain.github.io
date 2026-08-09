@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
+  <defs>
+    <radialGradient id="tunnelglow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" style="stop-color:#fff8e0"/>
+      <stop offset="30%" style="stop-color:#ffe9a8"/>
+      <stop offset="60%" style="stop-color:#cc9944"/>
+      <stop offset="100%" style="stop-color:#000000"/>
+    </radialGradient>
+    <radialGradient id="centerlight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#fff8e0;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="360" fill="#000000"/>
+  <!-- Tunnel rings -->
+  <ellipse cx="400" cy="180" rx="380" ry="200" fill="none" stroke="#1a1208" stroke-width="2" opacity="0.6"/>
+  <ellipse cx="400" cy="180" rx="320" ry="170" fill="none" stroke="#2a2010" stroke-width="2" opacity="0.6"/>
+  <ellipse cx="400" cy="180" rx="260" ry="140" fill="none" stroke="#3a2c18" stroke-width="2" opacity="0.6"/>
+  <ellipse cx="400" cy="180" rx="200" ry="110" fill="none" stroke="#5a4020" stroke-width="2" opacity="0.7"/>
+  <ellipse cx="400" cy="180" rx="140" ry="80" fill="none" stroke="#8a6030" stroke-width="2" opacity="0.7"/>
+  <ellipse cx="400" cy="180" rx="80" ry="50" fill="url(#tunnelglow)" opacity="0.9"/>
+  <circle cx="400" cy="180" r="35" fill="url(#centerlight)"/>
+  <!-- Silhouette figure approaching light -->
+  <ellipse cx="400" cy="280" rx="10" ry="3" fill="#000" opacity="0.7"/>
+  <path d="M 400 230 Q 392 250 392 270 L 392 280 L 408 280 L 408 270 Q 408 250 400 230 Z" fill="#000" opacity="0.85"/>
+  <circle cx="400" cy="220" r="9" fill="#000" opacity="0.85"/>
+  <!-- arms -->
+  <path d="M 392 240 Q 380 245 375 255" stroke="#000" stroke-width="4" fill="none" opacity="0.8" stroke-linecap="round"/>
+  <path d="M 408 240 Q 420 245 425 255" stroke="#000" stroke-width="4" fill="none" opacity="0.8" stroke-linecap="round"/>
+  <!-- Stars scattered -->
+  <circle cx="60" cy="60" r="1.5" fill="white" opacity="0.5"/>
+  <circle cx="740" cy="50" r="1" fill="white" opacity="0.4"/>
+  <circle cx="100" cy="320" r="1" fill="white" opacity="0.3"/>
+  <circle cx="700" cy="300" r="1.5" fill="white" opacity="0.4"/>
+  <circle cx="40" cy="200" r="1" fill="white" opacity="0.3"/>
+  <!-- Caption -->
+  <rect x="0" y="332" width="800" height="28" fill="#000" opacity="0.75"/>
+  <text x="400" y="351" font-family="Georgia,serif" font-size="12" fill="#D4A057" text-anchor="middle" font-style="italic">The Tunnel of Light — Near-Death Experience Imagery · FactVault Research</text>
+</svg>

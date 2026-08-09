@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1b2a"/>
+      <stop offset="100%" style="stop-color:#1a2a1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#bg2)"/>
+  <!-- Bright sky background for floater demo -->
+  <rect x="50" y="30" width="300" height="240" rx="8" fill="#c8dff0"/>
+  <text x="200" y="20" font-family="monospace" font-size="11" fill="#aaa" text-anchor="middle">WHAT YOU SEE</text>
+  <!-- Floater shapes on sky -->
+  <ellipse cx="160" cy="100" rx="25" ry="8" fill="none" stroke="#8899aa" stroke-width="2" opacity="0.7"/>
+  <path d="M 185 100 Q 210 90 220 110 Q 215 130 200 125" stroke="#8899aa" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <circle cx="240" cy="160" r="4" fill="none" stroke="#8899aa" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="248" cy="160" r="1.5" fill="#8899aa" opacity="0.4"/>
+  <path d="M 100 180 Q 120 170 130 185 Q 125 200 110 195 Q 100 195 100 180" stroke="#8899aa" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <ellipse cx="190" cy="220" rx="15" ry="5" fill="none" stroke="#8899aa" stroke-width="1.5" opacity="0.5"/>
+  <!-- Arrow showing "inside eye" -->
+  <line x1="370" y1="150" x2="420" y2="150" stroke="#D4A057" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="390" y="145" font-family="monospace" font-size="10" fill="#D4A057" text-anchor="middle">ACTUALLY</text>
+  <!-- Eye cross-section simple -->
+  <ellipse cx="580" cy="150" rx="160" ry="110" fill="#f0ece4" stroke="#c8a882" stroke-width="2"/>
+  <circle cx="580" cy="150" r="65" fill="#4477bb" opacity="0.8"/>
+  <circle cx="580" cy="150" r="30" fill="#111"/>
+  <!-- Vitreous label area -->
+  <ellipse cx="540" cy="130" rx="40" ry="25" fill="#ddeeff" opacity="0.3" stroke="#D4A057" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="520" y="127" font-family="monospace" font-size="9" fill="#D4A057">FLOATER</text>
+  <text x="520" y="139" font-family="monospace" font-size="9" fill="#D4A057">HERE</text>
+  <!-- Shadow on retina -->
+  <path d="M 720 130 Q 730 150 720 170" stroke="#cc4444" stroke-width="3" fill="none"/>
+  <text x="735" y="145" font-family="monospace" font-size="9" fill="#cc4444">SHADOW</text>
+  <text x="735" y="157" font-family="monospace" font-size="9" fill="#cc4444">ON RETINA</text>
+  <text x="200" y="285" font-family="monospace" font-size="10" fill="#888" text-anchor="middle">Floaters are NOT in the sky — they are INSIDE your eye</text>
+  <text x="580" y="285" font-family="monospace" font-size="10" fill="#888" text-anchor="middle">Bright backgrounds reveal their shadows on your retina</text>
+</svg>
