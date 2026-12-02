@@ -2,7 +2,7 @@ name: Daily article draft
 
 on:
   schedule:
-    - cron: "30 3 * * *"   # every day 03:30 UTC = 9:00 AM India time
+    - cron: "30 2 * * *"   # every day 03:30 UTC = 9:00 AM India time
   workflow_dispatch:        # lets you run it by hand: Actions tab > Run workflow
 
 permissions:
