@@ -348,9 +348,61 @@ def refill(topics, used_titles):
     sys.exit("Gemini could not suggest any new topics. Add some to topics.json by hand.")
 
 
+# ------------------------------------------------------ one-time site fixes
+# Each fix is safe to run every day: it only changes index.html when the old text is still there.
+NEW_SENDMSG = r"""async function sendMsg(nId,eId,mId,fsId) {
+  const name=document.getElementById(nId).value.trim();
+  const email=document.getElementById(eId).value.trim();
+  const message=document.getElementById(mId).value.trim();
+  if(!name||!email||!message){alert('Please fill in all fields.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Please enter a valid email address.');return;}
+  const ok=document.getElementById(fsId);
+  const btn=ok.previousElementSibling;
+  btn.textContent='Sending...';
+  btn.disabled=true;
+  try{
+    const res=await fetch('https://formspree.io/f/xojbzpwr',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name,email,message})
+    });
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    ok.style.display='block';
+    btn.textContent='✓ Sent!';
+    [nId,eId,mId].forEach(id=>{document.getElementById(id).value='';});
+  }catch(e){
+    btn.textContent='Send Message →';
+    btn.disabled=false;
+    alert('Sorry, your message could not be sent. Please try again in a little while.');
+  }
+}
+"""
+
+
+def fix_contact_form(site):
+    """The old Send button crashed before sending (it looked up a box id that does not exist)."""
+    if "document.querySelector('#'+document.querySelector('#'+fsId)" not in site:
+        return site
+    new, n = re.subn(r"async function sendMsg\(.*?\n\}\n(?=</script>)", lambda m: NEW_SENDMSG, site, count=1, flags=re.S)
+    return new if n else site
+
+
+SITE_FIXES = [("Contact form: Send button now works and reports real errors", fix_contact_form)]
+
+
+def apply_fixes(site):
+    applied = []
+    for name, fn in SITE_FIXES:
+        new = fn(site)
+        if new != site:
+            site, _ = new, applied.append(name)
+    return site, applied
+
+
 def main():
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
     site = INDEX.read_text(encoding="utf-8")
+    site, fixes = apply_fixes(site)
     used = [t["title"] for t in topics] + re.findall(r'class="post-card-title">([^<]+)<', site)
     if not any(not t.get("done") for t in topics):
         refill(topics, used)
@@ -393,10 +445,12 @@ def main():
 
     title = f"New article: {art['title']}"
     Path("/tmp/pr_title.txt").write_text(title, encoding="utf-8")
+    fix_lines = "".join(f"- Site fix included: {f}\n" for f in fixes)
     Path("/tmp/pr_body.md").write_text(
         f"**{art['title']}**\n\n{art['excerpt']}\n\n"
         f"- Category: {CATS[topic['category']]['label']}\n- Length: {n_words} words (~{mins} min)\n"
-        f"- Wikipedia sources linked: {n_src} (every link was checked to exist)\n- Passed automatic checks: structure, length, sources, no URLs/HTML in text\n\n"
+        f"- Wikipedia sources linked: {n_src} (every link was checked to exist)\n"
+        f"- Passed automatic checks: structure, length, sources, no URLs/HTML in text\n{fix_lines}\n"
         "**Quick review before you merge:** skim the abstract, the Evidence and Counterpoint boxes, and the pull quote. "
         "Merge to publish, or close this pull request to throw it away (the topic stays marked as used - "
         "edit `topics.json` to retry it).\n", encoding="utf-8")
