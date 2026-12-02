@@ -311,22 +311,47 @@ def put(text, name, fragment):
     return text[:i] + "\n" + fragment + text[i:]
 
 
+STOP = {"the", "a", "an", "of", "to", "and", "in", "on", "is", "are", "do", "does", "did", "why", "how", "what", "who", "was", "were", "we", "you", "it", "for", "with", "about", "really", "actually"}
+
+
+def _words(t):
+    ws = {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in re.sub(r"[^a-z0-9 ]", " ", t.lower()).split()}
+    return ws - STOP
+
+
+def is_repeat(title, used_titles):
+    a = _words(title)
+    for u in used_titles:
+        b = _words(u)
+        if a and b and len(a & b) / min(len(a), len(b)) >= 0.6:
+            return True
+    return False
+
+
 def refill(topics, used_titles):
     log("Topic queue empty - asking Gemini for new topics.")
-    r = gemini("Suggest 10 new article topics for FactVault, an evidence-based blog on history, science, theology, "
-               "psychology and mysteries. Each must be answerable with real evidence (documented history, published "
-               "research, well-known unresolved questions), non-sensational, and different from these existing "
-               f"titles: {json.dumps(sorted(used_titles))[:3000]}. Spread across categories "
-               f'({", ".join(CATS)}). JSON: {{"topics": [{{"title": "...", "category": "...", "notes": "angle, 1 line"}}]}}', 0.9)
-    for t in r.get("topics", []):
-        if t.get("category") in CATS and t.get("title"):
-            topics.append({"title": t["title"], "category": t["category"], "notes": t.get("notes", ""), "done": False})
+    recent = list(dict.fromkeys(used_titles))[-500:]
+    for _ in range(2):
+        r = gemini("Suggest 15 new article topics for FactVault, an evidence-based blog on history, science, theology, "
+                   "psychology and mysteries. Each must be answerable with real evidence (documented history, published "
+                   "research, well-known unresolved questions), non-sensational, and clearly DIFFERENT from every one of "
+                   f"these existing titles: {json.dumps(recent, ensure_ascii=False)}. Spread them across categories "
+                   f'({", ".join(CATS)}). JSON: {{"topics": [{{"title": "...", "category": "...", "notes": "angle, 1 line"}}]}}', 0.9)
+        added = 0
+        for t in r.get("topics", []):
+            if t.get("category") in CATS and t.get("title") and not is_repeat(t["title"], used_titles):
+                topics.append({"title": t["title"], "category": t["category"], "notes": t.get("notes", ""), "done": False})
+                used_titles = list(used_titles) + [t["title"]]
+                added += 1
+        if added:
+            return
+    sys.exit("Gemini could not suggest any new topics. Add some to topics.json by hand.")
 
 
 def main():
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
     site = INDEX.read_text(encoding="utf-8")
-    used = {t["title"] for t in topics} | set(re.findall(r'class="post-card-title">([^<]+)<', site))
+    used = [t["title"] for t in topics] + re.findall(r'class="post-card-title">([^<]+)<', site)
     if not any(not t.get("done") for t in topics):
         refill(topics, used)
     topic = next((t for t in topics if not t.get("done") and t.get("category") in CATS), None)
