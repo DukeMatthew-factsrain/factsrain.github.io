@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""FactVault daily article generator.
+
+Picks the next topic from topics.json, asks Gemini (free tier) to write the
+article, checks it, and inserts it into index.html in FactVault's own format.
+Uses only the Python standard library. Run by .github/workflows/daily-article.yml (keep this file next to index.html)
+"""
+import base64, datetime, html, json, math, os, re, sys, time
+import urllib.error, urllib.parse, urllib.request
+from pathlib import Path
+
+_here = Path(__file__).resolve().parent
+ROOT = Path(os.environ.get("REPO_ROOT") or (_here if (_here / "index.html").exists() else _here.parent))
+INDEX, TOPICS = ROOT / "index.html", ROOT / "topics.json"
+API_KEY = os.environ.get("GEMINI_API_KEY", "")
+# Tried in order; if one is unavailable or out of quota the next is used.
+# Change the list (or set GEMINI_MODELS in the workflow) when Google renames models.
+MODELS = [m.strip() for m in os.environ.get(
+    "GEMINI_MODELS", "gemini-3.5-flash,gemini-3.1-flash-lite,gemini-2.5-flash").split(",") if m.strip()]
+UA = "FactVaultBot/1.0 (https://factvault.github.io)"
+
+CATS = {
+    "history":    {"label": "History",    "icon": "📜", "c1": "#2b1d12", "c2": "#8a5a2b"},
+    "science":    {"label": "Science",    "icon": "🔬", "c1": "#0f2230", "c2": "#1f6f8b"},
+    "theology":   {"label": "Theology",   "icon": "✝️", "c1": "#24162f", "c2": "#6b3fa0"},
+    "psychology": {"label": "Psychology", "icon": "🧠", "c1": "#2a1216", "c2": "#c0392b"},
+    "mystery":    {"label": "Mystery",    "icon": "❓", "c1": "#0f0e0d", "c2": "#b8860b"},
+}
+RESERVED = {"home", "history", "science", "theology", "psychology", "mystery", "about", "contact", "comm"}
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+# ---------------------------------------------------------------- Gemini
+def _extract_json(text):
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    return json.loads(text)
+
+
+def gemini(prompt, temperature=0.7):
+    if not API_KEY:
+        sys.exit("GEMINI_API_KEY is missing. Add it under Settings > Secrets and variables > Actions.")
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"},
+    }).encode()
+    for model in MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        for attempt in range(3):
+            req = urllib.request.Request(url, data=body, headers={
+                "Content-Type": "application/json", "x-goog-api-key": API_KEY})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    data = json.load(r)
+                parts = data["candidates"][0]["content"]["parts"]
+                return _extract_json("".join(p.get("text", "") for p in parts if not p.get("thought")))
+            except urllib.error.HTTPError as e:
+                log(f"[{model}] HTTP {e.code} (attempt {attempt + 1})")
+                if e.code in (429, 500, 503) and attempt < 2:
+                    time.sleep(30 * (attempt + 1))
+                    continue
+                break  # try the next model
+            except (KeyError, IndexError, json.JSONDecodeError, urllib.error.URLError) as e:
+                log(f"[{model}] bad response: {e!r} (attempt {attempt + 1})")
+                time.sleep(5)
+    raise RuntimeError("No Gemini model produced a usable answer. Check the model names and your free quota.")
+
+
+# ------------------------------------------------------------- Wikipedia
+def wiki_summary(title):
+    url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(title.replace(" ", "_"), safe="")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=30) as r:
+            d = json.load(r)
+    except Exception:
+        return None
+    if d.get("type") != "standard" or not d.get("extract"):
+        return None
+    return {"title": d["title"], "extract": d["extract"][:1200],
+            "url": d.get("content_urls", {}).get("desktop", {}).get("page")}
+
+
+def gather_sources(topic):
+    names = gemini(f'List 8 English Wikipedia article titles that best cover this topic: "{topic["title"]}". '
+                   f'Notes: {topic.get("notes", "none")}. Answer as JSON: {{"titles": ["..."]}}', 0.3).get("titles", [])
+    found = {}
+    for n in names:
+        s = wiki_summary(str(n))
+        if s and s["url"] and s["title"] not in found:
+            found[s["title"]] = s
+        if len(found) >= 6:
+            break
+    return found
+
+
+# --------------------------------------------------------------- writing
+PROMPT = """You are the research writer for FactVault, a free, evidence-based blog. Write one article.
+
+TOPIC: {title}
+CATEGORY: {cat}
+NOTES: {notes}
+
+GROUNDING SOURCES (real Wikipedia pages; base facts on these and on well-established knowledge):
+{sources}
+
+RULES
+- Tone: calm, clear, honest, balanced. No clickbait, no hype, no preaching. Explain what the evidence shows AND what remains uncertain or disputed. Present religious or contested topics fairly, as a historian would.
+- Never invent studies, statistics, dates, names or quotes. If you are not sure of a fact, leave it out.
+- Do NOT put any real person's words in quotation marks. The pull_quote must be a summary statement in your own words, credited to a label such as "FactVault Research Desk" or "Scholarly Consensus".
+- Do not write URLs. Cite sources only through "wiki_title" values taken EXACTLY from the grounding list.
+- Use *italic* and **bold** sparingly. No HTML.
+- Length: 1300-2200 words across 5-6 sections. Short paragraphs (2-4 sentences).
+{feedback}
+Return ONLY JSON in this shape:
+{{
+ "title": "headline, ideally a question",
+ "subtitle": "one line",
+ "excerpt": "1-2 sentences for the home page card, under 230 characters",
+ "tags": ["two short tag words"],
+ "abstract": "3-4 sentence summary",
+ "credibility": {{
+   "claim": {{"title": "...", "text": "..."}},
+   "evidence": {{"title": "...", "text": "..."}},
+   "counterpoint": {{"title": "...", "text": "..."}},
+   "conclusion": {{"title": "...", "text": "..."}}}},
+ "sections": [{{
+   "heading": "...",
+   "paragraphs": ["..."],
+   "findings": ["optional bullet points"],
+   "fact_cards": [{{"stat": "a number from the sources OR one emoji", "label": "short label"}}],
+   "pull_quote": {{"text": "optional", "cite": "FactVault Research Desk"}},
+   "source_titles": ["wiki_title for this section, optional"]}}],
+ "conclusion": {{"heading": "What the Evidence Tells Us", "paragraphs": ["..."]}},
+ "source_groups": [{{"name": "emoji + group name", "items": [{{"wiki_title": "...", "description": "what this page covers", "type": "short type label"}}]}}]
+}}"""
+
+
+def write_article(topic, sources, feedback=""):
+    src_text = "\n".join(f"- {s['title']}: {s['extract']}" for s in sources.values())
+    fb = f"\nFIX THESE PROBLEMS FROM YOUR LAST ATTEMPT: {feedback}\n" if feedback else ""
+    return gemini(PROMPT.format(title=topic["title"], cat=CATS[topic["category"]]["label"],
+                                notes=topic.get("notes", "none"), sources=src_text, feedback=fb))
+
+
+def words(a):
+    t = " ".join(p for s in a.get("sections", []) for p in s.get("paragraphs", []))
+    t += " " + " ".join(p for p in a.get("conclusion", {}).get("paragraphs", []))
+    return len(t.split())
+
+
+def validate(a, sources):
+    bad, S = [], lambda v: isinstance(v, str) and v.strip()
+    for k in ("title", "subtitle", "excerpt", "abstract"):
+        if not S(a.get(k)):
+            bad.append(f"missing {k}")
+    cred = a.get("credibility", {})
+    for k in ("claim", "evidence", "counterpoint", "conclusion"):
+        if not (isinstance(cred.get(k), dict) and S(cred[k].get("title")) and S(cred[k].get("text"))):
+            bad.append(f"credibility.{k} incomplete")
+    secs = a.get("sections", [])
+    if len(secs) < 4:
+        bad.append("need at least 4 sections")
+    if any(not s.get("heading") or len(s.get("paragraphs", [])) < 2 for s in secs):
+        bad.append("every section needs a heading and 2+ paragraphs")
+    if not a.get("conclusion", {}).get("paragraphs"):
+        bad.append("missing conclusion")
+    n = words(a)
+    if not 1000 <= n <= 3500:
+        bad.append(f"word count {n} outside 1000-3500")
+    if len(a.get("excerpt", "")) > 260:
+        bad.append("excerpt too long")
+    blob = json.dumps(a, ensure_ascii=False)
+    if re.search(r"https?://|<[a-zA-Z/]", blob) or re.search(r"lorem ipsum|\bas an ai\b|\[citation", blob, re.I) or "TODO" in blob:
+        bad.append("contains URLs, HTML or placeholder text")
+    cited = {i.get("wiki_title") for g in a.get("source_groups", []) for i in g.get("items", [])}
+    if len(cited & set(sources)) < 3:
+        bad.append("cite at least 3 wiki_title values exactly as listed in the grounding sources")
+    return bad
+
+
+# ------------------------------------------------------------- rendering
+def esc(t):
+    t = html.escape(str(t).strip(), quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    return re.sub(r"(?<!\*)\*(?!\s)(.+?)(?<!\s)\*(?!\*)", r"<em>\1</em>", t)
+
+
+def slugify(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")[:60].strip("-")
+
+
+def svg_uri(cat, title):
+    c = CATS[cat]
+    rings = "".join(f'<circle cx="400" cy="180" r="{r}"/>' for r in (70, 120, 170, 230, 300))
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">'
+           f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c["c1"]}"/>'
+           f'<stop offset="1" stop-color="{c["c2"]}"/></linearGradient></defs><rect width="800" height="360" fill="url(#g)"/>'
+           f'<g fill="none" stroke="#f5f0e8" stroke-opacity=".10">{rings}</g>'
+           f'<text x="400" y="215" font-size="110" text-anchor="middle">{c["icon"]}</text>'
+           f'<text x="400" y="318" font-family="monospace" font-size="16" letter-spacing="5" fill="#f5f0e8" '
+           f'fill-opacity=".65" text-anchor="middle">FACTVAULT · {c["label"].upper()}</text></svg>')
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+
+
+def render(a, cat, slug, sources, date_txt, mins):
+    c, uri = CATS[cat], svg_uri(cat, a["title"])
+    tags = [str(t) for t in a.get("tags", [])][:2]
+    w = a["title"].split()
+    h1 = html.escape(a["title"]) if len(w) < 5 else html.escape(" ".join(w[:-3])) + " <em>" + html.escape(" ".join(w[-3:])) + "</em>"
+
+    def pill(t):
+        s = sources.get(t)
+        return (f'<a class="source-pill" href="{html.escape(s["url"])}" target="_blank" rel="noopener">'
+                f'Wikipedia: {html.escape(s["title"])}</a>') if s else ""
+
+    secs = []
+    for i, s in enumerate(a["sections"], 1):
+        h = [f'    <hr class="section-rule"/>\n    <div class="section">',
+             f'      <div class="section-number">Section {i:02d}</div>', f'      <h2>{esc(s["heading"])}</h2>']
+        h += [f"      <p>{esc(p)}</p>" for p in s["paragraphs"]]
+        if s.get("findings"):
+            h.append('      <ul class="findings">' + "".join(f"<li>{esc(f)}</li>" for f in s["findings"]) + "</ul>")
+        if s.get("fact_cards"):
+            h.append('      <div class="fact-grid">' + "".join(
+                f'<div class="fact-card"><div class="stat">{esc(f.get("stat", ""))}</div><div class="label">{esc(f.get("label", ""))}</div></div>'
+                for f in s["fact_cards"][:4]) + "</div>")
+        pq = s.get("pull_quote") or {}
+        if pq.get("text"):
+            h.append(f'      <div class="pull-quote"><p>"{esc(pq["text"])}"</p><cite>— {esc(pq.get("cite") or "FactVault Research Desk")}</cite></div>')
+        h += [f"      {pill(t)}" for t in s.get("source_titles", []) if t in sources]
+        h.append("    </div>")
+        secs.append("\n".join(h))
+
+    cr = a["credibility"]
+    steps = "".join(
+        f'\n      <div class="cred-step"><span class="cred-icon{cls}">{lab}</span>'
+        f'<div class="cred-content"><strong>{esc(cr[k]["title"])}</strong>{esc(cr[k]["text"])}</div></div>'
+        for k, lab, cls in (("claim", "Claim", ""), ("evidence", "Evidence", " evidence"),
+                            ("counterpoint", "Counterpoint", " counter"), ("conclusion", "Conclusion", " conclusion")))
+
+    n, groups = 0, []
+    for g in a.get("source_groups", []):
+        items = []
+        for it in g.get("items", []):
+            s = sources.get(it.get("wiki_title"))
+            if not s:
+                continue
+            n += 1
+            items.append(f'        <div class="source-item"><span class="source-num">{n:02d}</span>'
+                         f'<a href="{html.escape(s["url"])}" target="_blank" rel="noopener">{esc(it.get("description") or s["title"])}'
+                         f'<span class="source-type">{esc(it.get("type") or "Wikipedia")}</span></a></div>')
+        if items:
+            groups.append(f'      <div class="source-category">\n        <div class="source-category-title">{esc(g.get("name", "Sources"))}</div>\n'
+                          + "\n".join(items) + "\n      </div>")
+
+    concl = a["conclusion"]
+    page = f'''<div class="page" id="page-{slug}" data-cat="{cat}">
+  <div class="hero">
+    <div class="hero-category">{c["label"]}{"".join(" · " + html.escape(t) for t in tags)}</div>
+    <h1>{h1}</h1>
+    <p class="hero-subtitle">{esc(a["subtitle"])}</p>
+    <div class="hero-meta">
+      <span class="meta-chip"><strong>FactVault</strong> Research Desk</span>
+      <span class="meta-dot"></span><span class="meta-chip">{date_txt}</span>
+      <span class="meta-dot"></span><span class="meta-chip">{mins} min read</span>
+    </div>
+  </div>
+  <article class="article-body">
+    <div class="badge-row">{"".join(f'<span class="badge badge-{cat}">{html.escape(t)}</span>' for t in [c["label"]] + tags)}</div>
+    <img class="article-img" src="{uri}" alt="{html.escape(a["title"])}"/>
+    <p class="img-caption">Illustration · FactVault Research</p>
+    <div class="abstract">
+      <div class="abstract-label">Abstract</div>
+      <p>{esc(a["abstract"])}</p>
+    </div>
+    <div class="credibility-block">{steps}
+    </div>
+{chr(10).join(secs)}
+    <div class="conclusion-box">
+      <div class="label">Conclusion</div>
+      <h2>{esc(concl.get("heading") or "What the Evidence Tells Us")}</h2>
+{chr(10).join(f"      <p>{esc(p)}</p>" for p in concl["paragraphs"])}
+    </div>
+    <div class="sources-section">
+      <div class="sources-label">Sources &amp; References</div>
+{chr(10).join(groups)}
+    </div>
+  </article>
+</div>'''
+    card = f'''<div class="post-card" onclick="showPage('{slug}')">
+      <img class="post-card-img" src="{uri}" alt="" loading="lazy"/>
+      <div class="post-card-body">
+        <div class="post-card-cat">{c["icon"]} {c["label"]}{" · " + html.escape(tags[0]) if tags else ""}</div>
+        <div class="post-card-title">{esc(a["title"])}</div>
+        <div class="post-card-excerpt">{esc(a["excerpt"])}</div>
+        <div class="post-card-meta">{date_txt} · {mins} min read</div>
+      </div>
+    </div>
+'''
+    return page, card, n
+
+
+# ----------------------------------------------------------- site update
+def put(text, name, fragment):
+    tag = f"<!-- AUTO:{name}:START -->"
+    if text.count(tag) != 1:
+        sys.exit(f"Marker {tag} must appear exactly once in index.html - was it deleted?")
+    i = text.index(tag) + len(tag)
+    return text[:i] + "\n" + fragment + text[i:]
+
+
+def refill(topics, used_titles):
+    log("Topic queue empty - asking Gemini for new topics.")
+    r = gemini("Suggest 10 new article topics for FactVault, an evidence-based blog on history, science, theology, "
+               "psychology and mysteries. Each must be answerable with real evidence (documented history, published "
+               "research, well-known unresolved questions), non-sensational, and different from these existing "
+               f"titles: {json.dumps(sorted(used_titles))[:3000]}. Spread across categories "
+               f'({", ".join(CATS)}). JSON: {{"topics": [{{"title": "...", "category": "...", "notes": "angle, 1 line"}}]}}', 0.9)
+    for t in r.get("topics", []):
+        if t.get("category") in CATS and t.get("title"):
+            topics.append({"title": t["title"], "category": t["category"], "notes": t.get("notes", ""), "done": False})
+
+
+def main():
+    topics = json.loads(TOPICS.read_text(encoding="utf-8"))
+    site = INDEX.read_text(encoding="utf-8")
+    used = {t["title"] for t in topics} | set(re.findall(r'class="post-card-title">([^<]+)<', site))
+    if not any(not t.get("done") for t in topics):
+        refill(topics, used)
+    topic = next((t for t in topics if not t.get("done") and t.get("category") in CATS), None)
+    if not topic:
+        sys.exit("No usable topics in topics.json.")
+    log("Topic:", topic["title"])
+
+    sources = gather_sources(topic)
+    if len(sources) < 3:
+        sys.exit(f"Only {len(sources)} real Wikipedia sources found for this topic - skipping it.")
+    feedback, art = "", None
+    for attempt in range(1, 4):
+        art = write_article(topic, sources, feedback)
+        problems = validate(art, sources)
+        if not problems:
+            break
+        feedback = "; ".join(problems)
+        log(f"Attempt {attempt} rejected: {feedback}")
+        art = None
+    if not art:
+        sys.exit("Could not produce an article that passes the quality checks. Nothing was changed.")
+
+    slug = slugify(art["title"]) or slugify(topic["title"])
+    if slug in RESERVED or f'id="page-{slug}"' in site:
+        slug = f"{slug}-{datetime.date.today():%Y%m%d}"
+    today = datetime.date.today()
+    n_words = words(art)
+    mins = max(3, math.ceil(n_words / 220))
+    page, card, n_src = render(art, topic["category"], slug, sources, today.strftime("%B %Y"), mins)
+    if page.count("<div") != page.count("</div>"):
+        sys.exit("Generated page has unbalanced <div> tags - nothing was changed.")
+
+    site = put(site, "PAGES", page + "\n")
+    site = put(site, "CARDS", card)
+    site = put(site, f"CAT:{topic['category']}", "    " + card)
+    INDEX.write_text(site, encoding="utf-8")
+    topic.update(done=True, slug=slug, published=today.isoformat())
+    TOPICS.write_text(json.dumps(topics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    title = f"New article: {art['title']}"
+    Path("/tmp/pr_title.txt").write_text(title, encoding="utf-8")
+    Path("/tmp/pr_body.md").write_text(
+        f"**{art['title']}**\n\n{art['excerpt']}\n\n"
+        f"- Category: {CATS[topic['category']]['label']}\n- Length: {n_words} words (~{mins} min)\n"
+        f"- Wikipedia sources linked: {n_src} (every link was checked to exist)\n- Passed automatic checks: structure, length, sources, no URLs/HTML in text\n\n"
+        "**Quick review before you merge:** skim the abstract, the Evidence and Counterpoint boxes, and the pull quote. "
+        "Merge to publish, or close this pull request to throw it away (the topic stays marked as used - "
+        "edit `topics.json` to retry it).\n", encoding="utf-8")
+    log("Done:", title, "| slug:", slug, "|", n_words, "words |", n_src, "sources")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,46 @@
+name: Daily article draft
+
+on:
+  schedule:
+    - cron: "30 3 * * *"   # every day 03:30 UTC = 9:00 AM India time
+  workflow_dispatch:        # lets you run it by hand: Actions tab > Run workflow
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is an earlier article still waiting for review?
+        id: gate
+        run: |
+          OPEN=$(gh pr list --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("article/"))] | length')
+          echo "open=$OPEN" >> "$GITHUB_OUTPUT"
+          if [ "$OPEN" != "0" ]; then echo "An article pull request is still open - skipping today. Merge or close it."; fi
+
+      - name: Write the article
+        if: steps.gate.outputs.open == '0'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 generate_article.py
+
+      - name: Open the pull request
+        if: steps.gate.outputs.open == '0'
+        run: |
+          git diff --quiet && { echo "No changes were made"; exit 1; }
+          BRANCH="article/$(date -u +%Y-%m-%d-%H%M)"
+          git config user.name "FactVault Bot"
+          git config user.email "factvault-bot@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add index.html topics.json
+          git commit -m "$(cat /tmp/pr_title.txt)"
+          git push origin "$BRANCH"
+          BASE=$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)
+          gh pr create --base "$BASE" --head "$BRANCH" --title "$(cat /tmp/pr_title.txt)" --body-file /tmp/pr_body.md
