@@ -5,7 +5,7 @@ Picks the next topic from topics.json, asks Gemini (free tier) to write the
 article, checks it, and inserts it into index.html in FactVault's own format.
 Uses only the Python standard library. Run by .github/workflows/daily-article.yml (keep this file next to index.html)
 """
-import base64, datetime, html, json, math, os, re, sys, time
+import base64, datetime, html, http.client, json, math, os, re, sys, time
 import urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -39,7 +39,8 @@ def _extract_json(text):
     return json.loads(text)
 
 
-def gemini(prompt, temperature=0.7):
+def gemini(prompt, temperature=0.7, timeout=90):
+    """Ask Gemini for JSON. Slow, busy or failing models are skipped; the next model is tried."""
     if not API_KEY:
         sys.exit("GEMINI_API_KEY is missing. Add it under Settings > Secrets and variables > Actions.")
     body = json.dumps({
@@ -48,24 +49,30 @@ def gemini(prompt, temperature=0.7):
     }).encode()
     for model in MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        for attempt in range(3):
+        for attempt in range(2):
+            started = time.time()
             req = urllib.request.Request(url, data=body, headers={
                 "Content-Type": "application/json", "x-goog-api-key": API_KEY})
             try:
-                with urllib.request.urlopen(req, timeout=180) as r:
+                with urllib.request.urlopen(req, timeout=timeout) as r:
                     data = json.load(r)
                 parts = data["candidates"][0]["content"]["parts"]
-                return _extract_json("".join(p.get("text", "") for p in parts if not p.get("thought")))
+                out = _extract_json("".join(p.get("text", "") for p in parts if not p.get("thought")))
+                log(f"[{model}] answered in {time.time() - started:.0f}s")
+                return out
             except urllib.error.HTTPError as e:
-                log(f"[{model}] HTTP {e.code} (attempt {attempt + 1})")
-                if e.code in (429, 500, 503) and attempt < 2:
-                    time.sleep(30 * (attempt + 1))
+                log(f"[{model}] HTTP {e.code} after {time.time() - started:.0f}s")
+                if e.code in (429, 500, 503) and attempt == 0:
+                    time.sleep(30)
                     continue
                 break  # try the next model
-            except (KeyError, IndexError, json.JSONDecodeError, urllib.error.URLError) as e:
-                log(f"[{model}] bad response: {e!r} (attempt {attempt + 1})")
+            except (TimeoutError, OSError, http.client.HTTPException) as e:
+                log(f"[{model}] no answer after {time.time() - started:.0f}s ({type(e).__name__}) - trying the next model")
+                break  # a slow model is skipped straight away
+            except (KeyError, IndexError, json.JSONDecodeError) as e:
+                log(f"[{model}] unusable answer: {e!r} (attempt {attempt + 1})")
                 time.sleep(5)
-    raise RuntimeError("No Gemini model produced a usable answer. Check the model names and your free quota.")
+    raise RuntimeError("No Gemini model answered in time. Check the model names and your free quota, then run again.")
 
 
 # ------------------------------------------------------------- Wikipedia
@@ -141,7 +148,7 @@ def write_article(topic, sources, feedback=""):
     src_text = "\n".join(f"- {s['title']}: {s['extract']}" for s in sources.values())
     fb = f"\nFIX THESE PROBLEMS FROM YOUR LAST ATTEMPT: {feedback}\n" if feedback else ""
     return gemini(PROMPT.format(title=topic["title"], cat=CATS[topic["category"]]["label"],
-                                notes=topic.get("notes", "none"), sources=src_text, feedback=fb))
+                                notes=topic.get("notes", "none"), sources=src_text, feedback=fb), timeout=200)
 
 
 def words(a):
@@ -401,6 +408,12 @@ def apply_fixes(site):
 
 def main():
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
+    # Scheduled runs are tried more than once a day as a backup; only one article per day.
+    # (A run you start by hand always goes ahead.)
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and any(
+            t.get("published") == datetime.date.today().isoformat() for t in topics):
+        log("An article was already written today - nothing to do.")
+        return
     site = INDEX.read_text(encoding="utf-8")
     site, fixes = apply_fixes(site)
     used = [t["title"] for t in topics] + re.findall(r'class="post-card-title">([^<]+)<', site)
@@ -452,8 +465,8 @@ def main():
         f"- Wikipedia sources linked: {n_src} (every link was checked to exist)\n"
         f"- Passed automatic checks: structure, length, sources, no URLs/HTML in text\n{fix_lines}\n"
         "**Quick review before you merge:** skim the abstract, the Evidence and Counterpoint boxes, and the pull quote. "
-        "Merge to publish, or close this pull request to throw it away (the topic stays marked as used - "
-        "edit `topics.json` to retry it).\n", encoding="utf-8")
+        "Merge to publish, or close this pull request to throw it away (that topic will simply be tried again "
+        "on a later run).\n", encoding="utf-8")
     log("Done:", title, "| slug:", slug, "|", n_words, "words |", n_src, "sources")
 
 
