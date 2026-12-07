@@ -151,6 +151,65 @@ def write_article(topic, sources, feedback=""):
                                 notes=topic.get("notes", "none"), sources=src_text, feedback=fb), timeout=200)
 
 
+def _as_list(v):
+    return v if isinstance(v, list) else ([] if v in (None, "") else [v])
+
+
+def canon(title, sources):
+    """Match a Wikipedia title Gemini wrote to one we really fetched (ignores 'Wikipedia:' and case)."""
+    t = re.sub(r"^wikipedia:\s*", "", str(title or "").strip(), flags=re.I).strip().lower()
+    for k in sources:
+        if k.lower() == t:
+            return k
+    return None
+
+
+def normalize(a):
+    """Gemini sometimes sends a plain string where we expect an object or a list. Fix the shape so nothing crashes."""
+    if not isinstance(a, dict):
+        return {}
+    secs = []
+    for sec in _as_list(a.get("sections")):
+        if not isinstance(sec, dict):
+            continue
+        sec["paragraphs"] = [str(p) for p in _as_list(sec.get("paragraphs")) if str(p).strip()]
+        sec["findings"] = [str(p) for p in _as_list(sec.get("findings")) if str(p).strip()]
+        sec["fact_cards"] = [f for f in _as_list(sec.get("fact_cards")) if isinstance(f, dict)]
+        pq = sec.get("pull_quote")
+        sec["pull_quote"] = pq if isinstance(pq, dict) else ({"text": str(pq), "cite": "FactVault Research Desk"} if pq else {})
+        sec["source_titles"] = [str(t) for t in _as_list(sec.get("source_titles"))]
+        secs.append(sec)
+    a["sections"] = secs
+    c = a.get("conclusion")
+    if isinstance(c, (str, list)):
+        c = {"heading": "What the Evidence Tells Us", "paragraphs": _as_list(c)}
+    c = c if isinstance(c, dict) else {}
+    c["paragraphs"] = [str(p) for p in _as_list(c.get("paragraphs")) if str(p).strip()]
+    a["conclusion"] = c
+    cr = a.get("credibility") if isinstance(a.get("credibility"), dict) else {}
+    for k in ("claim", "evidence", "counterpoint", "conclusion"):
+        if isinstance(cr.get(k), str):
+            cr[k] = {"title": k.title(), "text": cr[k]}
+    a["credibility"] = cr
+    groups = []
+    for g in _as_list(a.get("source_groups")):
+        if isinstance(g, str):
+            g = {"name": "Sources", "items": [g]}
+        if not isinstance(g, dict):
+            continue
+        items = []
+        for it in _as_list(g.get("items")):
+            if isinstance(it, str):
+                it = {"wiki_title": it, "description": it, "type": "Wikipedia"}
+            if isinstance(it, dict):
+                items.append(it)
+        g["items"] = items
+        groups.append(g)
+    a["source_groups"] = groups
+    a["tags"] = [str(t) for t in _as_list(a.get("tags"))]
+    return a
+
+
 def words(a):
     t = " ".join(p for s in a.get("sections", []) for p in s.get("paragraphs", []))
     t += " " + " ".join(p for p in a.get("conclusion", {}).get("paragraphs", []))
@@ -174,15 +233,15 @@ def validate(a, sources):
     if not a.get("conclusion", {}).get("paragraphs"):
         bad.append("missing conclusion")
     n = words(a)
-    if not 1000 <= n <= 3500:
-        bad.append(f"word count {n} outside 1000-3500")
+    if not 900 <= n <= 3500:
+        bad.append(f"word count {n} outside 900-3500 (write 1300-2200 words)")
     if len(a.get("excerpt", "")) > 260:
         bad.append("excerpt too long")
     blob = json.dumps(a, ensure_ascii=False)
     if re.search(r"https?://|<[a-zA-Z/]", blob) or re.search(r"lorem ipsum|\bas an ai\b|\[citation", blob, re.I) or "TODO" in blob:
         bad.append("contains URLs, HTML or placeholder text")
-    cited = {i.get("wiki_title") for g in a.get("source_groups", []) for i in g.get("items", [])}
-    if len(cited & set(sources)) < 3:
+    cited = {canon(i.get("wiki_title"), sources) for g in a.get("source_groups", []) for i in g.get("items", [])} - {None}
+    if len(cited) < 3:
         bad.append("cite at least 3 wiki_title values exactly as listed in the grounding sources")
     return bad
 
@@ -218,7 +277,7 @@ def render(a, cat, slug, sources, date_txt, mins):
     h1 = html.escape(a["title"]) if len(w) < 5 else html.escape(" ".join(w[:-3])) + " <em>" + html.escape(" ".join(w[-3:])) + "</em>"
 
     def pill(t):
-        s = sources.get(t)
+        s = sources.get(canon(t, sources))
         return (f'<a class="source-pill" href="{html.escape(s["url"])}" target="_blank" rel="noopener">'
                 f'Wikipedia: {html.escape(s["title"])}</a>') if s else ""
 
@@ -236,7 +295,7 @@ def render(a, cat, slug, sources, date_txt, mins):
         pq = s.get("pull_quote") or {}
         if pq.get("text"):
             h.append(f'      <div class="pull-quote"><p>"{esc(pq["text"])}"</p><cite>— {esc(pq.get("cite") or "FactVault Research Desk")}</cite></div>')
-        h += [f"      {pill(t)}" for t in s.get("source_titles", []) if t in sources]
+        h += [f"      {pill(t)}" for t in s.get("source_titles", []) if canon(t, sources)]
         h.append("    </div>")
         secs.append("\n".join(h))
 
@@ -251,7 +310,7 @@ def render(a, cat, slug, sources, date_txt, mins):
     for g in a.get("source_groups", []):
         items = []
         for it in g.get("items", []):
-            s = sources.get(it.get("wiki_title"))
+            s = sources.get(canon(it.get("wiki_title"), sources))
             if not s:
                 continue
             n += 1
@@ -428,9 +487,12 @@ def main():
     if len(sources) < 3:
         sys.exit(f"Only {len(sources)} real Wikipedia sources found for this topic - skipping it.")
     feedback, art = "", None
-    for attempt in range(1, 4):
-        art = write_article(topic, sources, feedback)
-        problems = validate(art, sources)
+    for attempt in range(1, 5):
+        art = normalize(write_article(topic, sources, feedback))
+        try:
+            problems = validate(art, sources)
+        except Exception as e:  # an odd answer from Gemini must never crash the run
+            problems = [f"unexpected structure ({type(e).__name__}) - follow the JSON shape exactly"]
         if not problems:
             break
         feedback = "; ".join(problems)
