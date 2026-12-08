@@ -35,7 +35,9 @@
     "title": "Where Did the Dead Sea Scrolls Come From, and What Do They Show?",
     "category": "theology",
     "notes": "Discovery, dating, what they contain, scholarly debates",
-    "done": false
+    "done": true,
+    "slug": "where-did-the-dead-sea-scrolls-come-from-and-what-do-they-sh",
+    "published": "2026-12-08"
   },
   {
     "title": "Was the Library of Alexandria Destroyed in a Single Fire?",
