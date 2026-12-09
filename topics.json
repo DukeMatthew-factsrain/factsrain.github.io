@@ -43,7 +43,9 @@
     "title": "Was the Library of Alexandria Destroyed in a Single Fire?",
     "category": "history",
     "notes": "Historical sources vs popular myth",
-    "done": false
+    "done": true,
+    "slug": "was-the-library-of-alexandria-destroyed-in-a-single-fire",
+    "published": "2026-12-09"
   },
   {
     "title": "Why Do We Yawn, and Why Is It Contagious?",
