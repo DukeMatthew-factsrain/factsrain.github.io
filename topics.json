@@ -51,7 +51,9 @@
     "title": "Why Do We Yawn, and Why Is It Contagious?",
     "category": "science",
     "notes": "Leading hypotheses and weaknesses of each",
-    "done": false
+    "done": true,
+    "slug": "why-do-we-yawn-and-why-is-it-contagious",
+    "published": "2026-12-11"
   },
   {
     "title": "Does the Mozart Effect Really Make You Smarter?",
